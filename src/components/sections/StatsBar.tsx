@@ -33,28 +33,30 @@ export const StatsBar: React.FC = () => {
   ];
 
   return (
-    <section className="py-10 bg-white border-y border-black/5 relative z-20">
+    <section className="py-12 bg-[#F8FAFC] border-y border-black/5 relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {stats.map((stat, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-1 p-3 rounded-xl hover:bg-[#F8FAFC] transition-colors"
+              className="bg-white rounded-2xl p-6 shadow-resting border border-black/8 hover:border-brand/40 hover:shadow-floating transition-all duration-300 flex flex-col justify-between group"
             >
-              <div className="w-10 h-10 rounded-lg bg-brand-soft/70 flex items-center justify-center mb-1">
-                {stat.icon}
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-brand-soft/70 border border-brand/15 flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
+                  {stat.icon}
+                </div>
+                <span className="text-3xl font-extrabold text-ink tracking-tight block">
+                  {stat.value}
+                </span>
+                <h4 className="text-sm font-bold text-ink mt-1">
+                  {stat.label}
+                </h4>
               </div>
-              <span className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-                {stat.value}
-              </span>
-              <p className="text-xs sm:text-sm font-semibold text-ink">
-                {stat.label}
-              </p>
-              <p className="text-[11px] text-ink-muted hidden sm:block">
+              <p className="text-xs text-ink-muted mt-2 pt-2 border-t border-black/5 leading-relaxed">
                 {stat.detail}
               </p>
             </motion.div>
