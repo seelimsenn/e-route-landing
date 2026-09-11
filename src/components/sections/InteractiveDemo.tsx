@@ -252,15 +252,14 @@ export const InteractiveDemo: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <Badge variant="brand" size="md">
-            Doğrulanmış Algoritma
+            Canlı Simülasyon
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-            Canlı Rota ve Şarj Simülasyonu
+            Akıllı Rota ve Şarj Simülatörü
           </h2>
           <p className="text-base text-ink-soft">
-            Mobil uygulamadaki <strong>OSRM Rota Motoru</strong> ve <strong>38 araçlık katalog</strong> verileriyle
-            birebir uyumlu matematiksel simülatör. Otoyol hız tüketimi, gerçek şarj eğrisi ve
-            minimum sapmalı dinlenme tesisleri anlık hesaplanır.
+            Aracınızı, başlangıç bataryanızı ve seyahat rotanızı seçin. e-route’un otoyol üzerindeki
+            en hızlı şarj duraklarını, gereken mola sürelerini ve varış bataryanızı nasıl planladığını canlı görün.
           </p>
         </div>
 
@@ -275,7 +274,7 @@ export const InteractiveDemo: React.FC = () => {
                   <label className="text-xs font-bold text-ink-soft uppercase tracking-wider">
                     1. Rota Seçimi
                   </label>
-                  <span className="text-[11px] text-brand font-semibold">OSRM Otoyol Verisi</span>
+                  <span className="text-[11px] text-brand font-semibold">Otoyol Güzergahı</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {routes.map((r) => (
@@ -371,7 +370,7 @@ export const InteractiveDemo: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/5 pb-4 mb-6">
                   <div>
                     <span className="text-[11px] font-bold text-brand uppercase tracking-wider">
-                      E-Route Algoritma Sonucu
+                      e-route Yolculuk Planı
                     </span>
                     <h3 className="text-xl font-extrabold text-ink flex items-center gap-2 mt-0.5">
                       <span>{selectedRoute.from}</span>

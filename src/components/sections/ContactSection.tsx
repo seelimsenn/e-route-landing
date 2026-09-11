@@ -90,7 +90,7 @@ export const ContactSection: React.FC = () => {
               </Badge>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                E-Route ile Yola Çıkmaya Hazır mısınız?
+                e-route ile Yola Çıkmaya Hazır mısınız?
               </h2>
 
               <p className="text-ink-muted text-sm sm:text-base leading-relaxed">

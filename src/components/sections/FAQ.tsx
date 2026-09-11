@@ -15,34 +15,34 @@ export const FAQ: React.FC = () => {
 
   const faqs: FAQItem[] = [
     {
-      question: 'E-Route uygulamasını kullanmak ücretli mi?',
+      question: 'e-route uygulamasını kullanmak ücretli mi?',
       answer:
-        'Hayır. E-Route mobil uygulaması sürücüler için tamamen ücretsizdir. Haritada istasyon aramak, rota oluşturmak, filtreleri kullanmak ve istasyon detaylarını incelemek için herhangi bir ücret ödemezsiniz.',
+        'Hayır. e-route mobil uygulaması sürücüler için tamamen ücretsizdir. Haritada istasyon aramak, rota oluşturmak, filtreleri kullanmak ve istasyon detaylarını incelemek için herhangi bir ücret ödemezsiniz.',
     },
     {
-      question: 'Hangi harita ve rota altyapısı kullanılıyor?',
+      question: 'Hangi harita ve navigasyon sistemleriyle uyumlu?',
       answer:
-        'Harita gösterimi için Google Maps Platform (react-native-maps), rota hesaplamaları ve sürüş sapma süreleri için ise bağımsız self-hosted OSRM (Open Source Routing Machine) altyapısı kullanılmaktadır. Rota hesaplamalarında OpenStreetMap yol verileri esas alınır.',
+        'e-route üzerinde belirlediğiniz herhangi bir istasyonu veya oluşturduğunuz rotayı tek dokunuşla Apple Haritalar veya Google Haritalar uygulamalarına aktarabilir ve sesli navigasyonla sürebilirsiniz.',
     },
     {
-      question: 'Otoyol sapma süresi (Detour) nasıl hesaplanıyor?',
+      question: 'Otoyol üzerindeki istasyonlar nasıl seçiliyor?',
       answer:
-        'Sıradan harita uygulamaları kuş uçuşu mesafeye bakar; bu da otoyol bariyerinin arkasındaki bir istasyonu "yakın" sanmanıza neden olabilir. E-Route, rotanıza dik 600m koridordaki istasyonlar için OSRM /table matrisiyle gerçek sürüş süresini hesaplar. Gidiş-dönüş sapması 10 dakikayı aşan istasyonları otomatik eler.',
+        'Kuş uçuşu yakın görünen ancak otoyol bariyerinin arkasında kalan veya ters yönde olduğu için saatler kaybettiren istasyonlar otomatik olarak elenir. Sadece yolculuğunuzu aksatmayacak, doğrudan erişilebilir tesisler önerilir.',
     },
     {
       question: 'Uygulama üzerinden şarj başlatma veya ödeme yapılıyor mu?',
       answer:
-        'Hayır. E-Route bir ödeme sistemi veya istasyon operatörü değildir; tarafsız bir şarj bulma ve rota asistanıdır. Operatörlerin (ZES, Trugo, Eşarj vb.) güncel kWh fiyatlarını ve TomTom canlı doluluk durumunu şeffaf bir şekilde listeler.',
+        'Hayır. e-route bir ödeme sağlayıcısı veya şarj operatörü değildir; tarafsız bir şarj bulma ve rota asistanıdır. Operatörlerin (Trugo, ZES, Eşarj, Otopriz vb.) güncel kWh fiyatlarını ve müsaitlik durumlarını şeffafça listeler.',
     },
     {
-      question: 'Sesli yol tarifi var mı?',
+      question: 'Sürüş esnasında nasıl yardımcı oluyor?',
       answer:
-        'E-Route NavScreen ekranı, direksiyon başındaki dikkat dağınıklığını önlemek için "sessiz canlı rehber" olarak tasarlanmıştır. Dönüş yönleri, cadde isimleri ve kalan metreler görsel manevra kartı (ManeuverBanner) ile aktarılır. Ayrıca tek dokunuşla harici Apple Haritalar veya Google Haritalar navigasyonuna geçiş yapabilirsiniz.',
+        'Sürüş ekranında önünüzdeki şarj istasyonları, kalan mesafeniz ve dönüş bilgileri net bir şekilde gösterilir. Dilediğiniz an tek bir dokunuşla rotanıza yeni bir şarj durağı ekleyebilirsiniz.',
     },
     {
       question: 'Kayıt olmadan misafir olarak kullanabilir miyim?',
       answer:
-        'Evet. Uygulama girişinde "Misafir olarak devam et" seçeneğine tıklayarak hesap oluşturmadan doğrudan canlı haritayı açabilir ve yakınınızdaki istasyonları inceleyebilirsiniz. Garajınıza araç eklemek ve kişiselleştirilmiş rota çizmek için ise ücretsiz bir hesap oluşturmanız yeterlidir.',
+        'Evet. Uygulama girişinde "Misafir olarak devam et" seçeneğiyle hesap oluşturmadan doğrudan canlı haritayı açabilir ve yakınınızdaki istasyonları inceleyebilirsiniz. Garajınıza aracınızı eklemek ve kişiselleştirilmiş rota oluşturmak için ücretsiz bir hesap oluşturmanız yeterlidir.',
     },
   ];
 
@@ -57,7 +57,7 @@ export const FAQ: React.FC = () => {
             Sıkça Sorulan Sorular
           </h2>
           <p className="text-base text-ink-soft">
-            E-Route mobil uygulamasının yetenekleri ve çalışma prensipleri hakkında merak ettikleriniz.
+            e-route mobil uygulamasının yetenekleri ve çalışma prensipleri hakkında merak ettikleriniz.
           </p>
         </div>
 

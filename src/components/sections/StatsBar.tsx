@@ -9,26 +9,26 @@ export const StatsBar: React.FC = () => {
     {
       icon: <Map className="w-5 h-5 text-brand" />,
       value: '81 İl',
-      label: 'Firestore DB-First Önbellek',
-      detail: 'Taranmış il verisiyle sıfır bekleme',
+      label: 'Tüm Türkiye Kapsamı',
+      detail: 'Şehir içi ve otoyol şarj noktaları',
     },
     {
       icon: <Car className="w-5 h-5 text-brand" />,
-      value: '38 Model',
-      label: 'Türkiye Elektrikli Araç Kataloğu',
-      detail: 'Togg, Tesla, BYD, Megane vb.',
+      value: '38+ Model',
+      label: 'Geniş EV Kataloğu',
+      detail: 'Togg, Tesla, BYD, Megane ve fazlası',
     },
     {
-      icon: <Clock className="w-5 h-5 text-dc" />,
-      value: '≤ 10 Dk',
-      label: 'OSRM Akıllı Sapma Sınırı',
-      detail: 'Otoyoldan uzak istasyonları eler',
-    },
-    {
-      icon: <Zap className="w-5 h-5 text-brand" />,
+      icon: <Zap className="w-5 h-5 text-dc" />,
       value: 'HPC & DC',
-      label: 'Şeffaf Operatör Tarifeleri',
-      detail: 'ZES, Trugo, Eşarj güncel fiyatları',
+      label: 'Tüm Şarj Operatörleri',
+      detail: 'Trugo, ZES, Eşarj, Otopriz tek haritada',
+    },
+    {
+      icon: <Clock className="w-5 h-5 text-brand" />,
+      value: 'Akıllı Rota',
+      label: 'Minimum Sapmalı Duraklar',
+      detail: 'Yolunuzdan uzaklaşmadan en hızlı şarj',
     },
   ];
 

@@ -21,8 +21,8 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Özellikler', href: '#ozellikler' },
-    { name: 'Rota Simülatörü', href: '#simulator' },
-    { name: 'Arayüz', href: '#arayuz' },
+    { name: 'Rota Simülasyonu', href: '#simulator' },
+    { name: 'Ekranlar', href: '#ekranlar' },
     { name: 'SSS', href: '#sss' },
     { name: 'İletişim', href: '#iletisim' },
   ];
@@ -38,26 +38,15 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-ink flex items-center justify-center shadow-resting border border-white/20 relative overflow-hidden group-hover:scale-105 transition-transform duration-200">
-              <Image
-                src="/assets/favicon.png"
-                alt="E-Route Logo"
-                width={32}
-                height={32}
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-xl font-bold tracking-tight text-ink flex items-center gap-1">
-                E-Route
-                <span className="inline-block w-2 h-2 rounded-full bg-brand animate-pulse" />
-              </span>
-              <span className="text-[10px] uppercase font-semibold tracking-wider text-ink-muted -mt-1">
-                Şarj & Rota Planlama
-              </span>
-            </div>
+          <Link href="/" className="flex items-center gap-3 group">
+            <Image
+              src="/assets/logo-with-slogan.png"
+              alt="e-route - Enerjini Bul, Yoluna Devam Et"
+              width={160}
+              height={44}
+              className="h-10 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation Links */}

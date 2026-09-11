@@ -5,7 +5,6 @@ import { StatsBar } from '@/components/sections/StatsBar';
 import { Features } from '@/components/sections/Features';
 import { InteractiveDemo } from '@/components/sections/InteractiveDemo';
 import { AppScreenshots } from '@/components/sections/AppScreenshots';
-import { Testimonials } from '@/components/sections/Testimonials';
 import { FAQ } from '@/components/sections/FAQ';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Footer } from '@/components/sections/Footer';
@@ -20,7 +19,6 @@ export default function HomePage() {
         <Features />
         <InteractiveDemo />
         <AppScreenshots />
-        <Testimonials />
         <FAQ />
         <ContactSection />
       </main>
@@ -28,3 +26,4 @@ export default function HomePage() {
     </>
   );
 }
+

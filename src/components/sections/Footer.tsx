@@ -19,24 +19,21 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Col 1: Brand Info */}
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center border border-white/20">
+            <Link href="/" className="inline-block group">
+              <div className="bg-white px-3.5 py-2 rounded-xl inline-block shadow-resting transition-transform group-hover:scale-105">
                 <Image
-                  src="/assets/favicon.png"
-                  alt="E-Route Logo"
-                  width={28}
-                  height={28}
-                  className="object-contain"
+                  src="/assets/logo-with-slogan.png"
+                  alt="e-route - Enerjini Bul, Yoluna Devam Et"
+                  width={150}
+                  height={40}
+                  className="h-8 w-auto object-contain"
+                  priority
                 />
               </div>
-              <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
-                E-Route
-                <span className="w-2 h-2 rounded-full bg-brand inline-block" />
-              </span>
             </Link>
 
             <p className="text-ink-muted text-xs sm:text-sm leading-relaxed max-w-sm">
-              Elektrikli araç kullanıcıları için şarj istasyonu bulma ve rota planlama mobil uygulaması.
+              Türkiye genelinde tüm elektrikli araç şarj istasyonları tek haritada. Aracınıza özel akıllı rota ve menzil asistanı.
             </p>
 
             <div className="flex items-center gap-2 text-xs text-ink-muted">
@@ -44,12 +41,6 @@ export const Footer: React.FC = () => {
               <a href="mailto:eroute.dev@gmail.com" className="hover:text-white transition-colors">
                 eroute.dev@gmail.com
               </a>
-            </div>
-
-            {/* Required Data Source Attributions */}
-            <div className="pt-2 text-[11px] text-ink-muted/70 space-y-1">
-              <p>© OpenStreetMap katkıcıları • OSRM Rota Motoru</p>
-              <p>İstasyon verisi: TomTom, Google Places ve Açık Veri Kaynakları</p>
             </div>
           </div>
 
@@ -61,7 +52,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs sm:text-sm text-ink-muted">
               <li>
                 <a href="#ozellikler" className="hover:text-brand transition-colors">
-                  Uygulama Yetenekleri
+                  Özellikler
                 </a>
               </li>
               <li>
@@ -70,8 +61,8 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
-                <a href="#arayuz" className="hover:text-brand transition-colors">
-                  Ekran Arayüzleri
+                <a href="#ekranlar" className="hover:text-brand transition-colors">
+                  Uygulama Ekranları
                 </a>
               </li>
               <li>
@@ -121,7 +112,7 @@ export const Footer: React.FC = () => {
         {/* Bottom bar with Copyright & Required Version string */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-            <p>© {new Date().getFullYear()} E-Route. Tüm hakları saklıdır.</p>
+            <p>© {new Date().getFullYear()} e-route. Tüm hakları saklıdır.</p>
             <span className="hidden sm:inline text-white/20">•</span>
             {/* Strict Version String per AGENTS.md rule */}
             <span className="font-mono text-[11px] bg-white/5 px-2.5 py-1 rounded-md border border-white/10 text-brand-soft">
