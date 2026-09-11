@@ -2,110 +2,104 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Navigation2, Zap, SlidersHorizontal, BatteryCharging, Star, Shield, Car, CheckCircle2 } from 'lucide-react';
+import { Navigation2, Zap, SlidersHorizontal, Car, Shield, Compass, CheckCircle2, Route } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
 export const Features: React.FC = () => {
   const features = [
     {
-      title: 'Aracınıza Özel Akıllı Rota ve Şarj Durakları',
+      title: 'OSRM Sapma Matrisi ile Akıllı Koridor İstasyonları (Spec 1)',
       description:
-        'Togg T10X, Tesla Model Y, Megane E-Tech veya kendi elektrikli aracınızı seçin. E-Route, batarya kapasitenizi, rota eğimini ve tüketimi hesaplayarak minimum durakla en hızlı varış planını oluşturur.',
-      icon: <Navigation2 className="w-6 h-6 text-brand" />,
+        'Otoyolda giderken tel örgünün veya bariyerin arkasında kalan bir istasyon haritada 200 metre görünse bile, oraya ulaşmak 40 dakika sürebilir. E-Route, OSRM /table matrisiyle gerçek gidiş-dönüş sürüş süresini ölçer ve sapması 10 dakikayı aşan istasyonları otomatik olarak eler.',
+      icon: <Route className="w-6 h-6 text-brand" />,
       tag: 'Öne Çıkan',
       colSpan: 'md:col-span-2',
-      badge: 'Batarya Algoritmik',
+      badge: 'Gerçek Sapma Algoritması',
       highlights: [
-        'Kalkış ve varış batarya yüzdesi hedefleme',
-        'Durakta önerilen şarj süresi (örn: 18 dk)',
-        'Alternatif rota ve şarj istasyonu kıyaslaması',
+        'Rotaya dik 600m koridordaki istasyonların taranması',
+        '150m-600m arasındaki istasyonlara OSRM sürüş süresi hesabı',
+        '10 dakikadan fazla saptıran istasyonların otomatik filtrelenmesi',
       ],
       visual: (
         <div className="mt-4 p-4 rounded-xl bg-ink text-white space-y-2.5 border border-white/10 font-mono text-xs">
           <div className="flex items-center justify-between text-[11px] text-ink-muted border-b border-white/10 pb-2">
-            <span>Rota: İstanbul → İzmir (479 km)</span>
-            <span className="text-brand font-semibold">1 Mola Yeterli</span>
+            <span>Algoritma: OSRM Table Matrix</span>
+            <span className="text-brand font-semibold">Detour &lt; 10 dk Filtresi</span>
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-brand" />
-              <span className="font-sans font-medium text-xs">Trugo Susurluk Dinlenme (180 kW)</span>
+              <span className="font-sans font-medium text-xs">Trugo Susurluk Dinlenme (180 kW DC)</span>
             </div>
-            <span className="text-brand font-bold">%18 → %78 (22 dk)</span>
+            <span className="text-brand font-bold">+2 dk sapma</span>
           </div>
-          <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-            <div className="bg-brand h-full rounded-full w-3/4" />
+          <div className="flex items-center justify-between opacity-60">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
+              <span className="font-sans font-medium text-xs">Köy Yolu Üzeri İstasyon (Bariyer Arkası)</span>
+            </div>
+            <span className="text-red-400 font-bold">+24 dk sapma (Elendi)</span>
           </div>
         </div>
       ),
     },
     {
-      title: 'Tüm Operatörler & Soket Tipleri',
+      title: '38 Araçlık Dijital Garaj & Soket Uyumluluğu',
       description:
-        'ZES, Trugo, Eşarj, Voltrun ve bağımsız istasyonları tek bir haritada birleştirin. CCS2, Type 2, kW gücü ve soket sayısına göre anlık filtreleyin.',
-      icon: <SlidersHorizontal className="w-6 h-6 text-dc" />,
-      tag: 'Kapsamlı Filtre',
-      colSpan: 'md:col-span-1',
-      badge: 'Tüm Ağlar',
-      highlights: [
-        'DC Hızlı (>150kW) & AC ayrımı',
-        'Soket uygunluğu (CCS2, Tip 2)',
-        'Otoyol dinlenme tesisleri filtresi',
-      ],
-      visual: (
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          <Badge variant="dc" size="sm">CCS2 (DC)</Badge>
-          <Badge variant="ac" size="sm">Tip 2 (AC)</Badge>
-          <Badge variant="neutral" size="sm">180 kW+</Badge>
-          <Badge variant="brand" size="sm">ZES</Badge>
-          <Badge variant="brand" size="sm">Trugo</Badge>
-          <Badge variant="brand" size="sm">Eşarj</Badge>
-          <Badge variant="brand" size="sm">Voltrun</Badge>
-        </div>
-      ),
-    },
-    {
-      title: 'Canlı Müsaitlik & Fiyat Şeffaflığı',
-      description:
-        'Dolu istasyonlara gidip sıra beklemeyin. Anlık boş soket durumunu görün ve operatörlerin güncel kWh fiyatlarını yan yana karşılaştırın.',
-      icon: <Zap className="w-6 h-6 text-brand" />,
-      tag: 'Canlı Takip',
-      colSpan: 'md:col-span-1',
-      badge: 'Zaman Kazandırır',
-      highlights: [
-        'Anlık meşgul / boş soket sayısı',
-        'kWh birim fiyat göstergesi',
-        'Giriş ve çalışma saatleri',
-      ],
-      visual: null,
-    },
-    {
-      title: 'Dijital Garaj & Araç Profili',
-      description:
-        'Aracınızın fabrika tüketim verilerini ve şarj eğrisini kaydedin. E-Route hesaplamalarını sizin aracınızın batarya sağlığına ve hız alışkanlıklarınıza göre kişiselleştirir.',
+        'Togg T10X, Tesla Model Y/3, BYD Seal, Megane E-Tech, Hyundai Ioniq gibi Türkiye pazarındaki 38 modeli seçin. Aracınızın batarya (kWh) ve DC güç verisine göre istasyonlarda "Aracına uygun" rozeti görün, uyumsuz soketleri otomatik eleyin.',
       icon: <Car className="w-6 h-6 text-brand" />,
       tag: 'Kişiselleştirilmiş',
       colSpan: 'md:col-span-1',
-      badge: 'Tüm Modeller',
+      badge: '38 EV Modeli',
       highlights: [
-        'Togg T10X, Tesla, Renault, BYD vb.',
-        'Maksimum DC kabul gücü limiti',
-        'Menzil tahminleme algoritması',
+        'Katalogdan otomatik dolum ve serbest düzenleme',
+        'CCS2, Type 2 ve CHAdeMO (Nissan Leaf) uyumu',
+        'Uyumsuz soketleri haritada soluklaştırma',
       ],
       visual: null,
     },
     {
-      title: 'Doğrulanmış Sürücü Yorumları & Puanlama',
+      title: 'DB-First 81 İl Veritabanı (Sıfır Gecikme)',
       description:
-        'Sadece gerçek elektrikli araç kullanıcılarının paylaştığı istasyon puanları, arızalı soket bildirimleri, kahve ve restoran olanakları ile yola hazırlıklı çıkın.',
-      icon: <Star className="w-6 h-6 text-amber-500" />,
-      tag: 'Topluluk Gücü',
+        'Her harita kaydırmasında dış API kotası beklemezsiniz. Türkiye’nin 81 ilindeki istasyonlar Firestore önbelleğinde tutulur; harita kesintisiz ve anında yüklenir.',
+      icon: <SlidersHorizontal className="w-6 h-6 text-dc" />,
+      tag: 'Yüksek Performans',
       colSpan: 'md:col-span-1',
-      badge: 'Güvenilir',
+      badge: '81 İl Önbelleği',
       highlights: [
-        'Çalışmayan soket uyarıları',
-        'Yeme-içme ve WC puanları',
-        'Gerçek sürücü fotoğrafları',
+        'Harita kaydırırken sıfır ağ isteği',
+        'İl ve ilçe bazlı hızlı filtreleme',
+        'TomTom & Google Places ile zenginleştirilmiş veri',
+      ],
+      visual: null,
+    },
+    {
+      title: 'Sessiz Canlı Sürüş Ekranı (Spec 2B)',
+      description:
+        'Dikkati dağıtmayan görsel manevra kartları, sürüş açısına dönen 3D harita ve ekranın kararmasını önleyen useKeepAwake entegrasyonu ile güvenli araç içi sürüş modu.',
+      icon: <Compass className="w-6 h-6 text-brand" />,
+      tag: 'Sürüş Asistanı',
+      colSpan: 'md:col-span-1',
+      badge: 'NavScreen',
+      highlights: [
+        'Dönüş manevra kartı ve mesafe göstergesi',
+        'Önünüzdeki istasyonları 30 saniyede bir güncelleme',
+        'Sürüş esnasında tek dokunuşla "Durağa ekle"',
+      ],
+      visual: null,
+    },
+    {
+      title: 'Şeffaf Operatör Tarifeleri & Canlı Doluluk',
+      description:
+        'ZES, Trugo, Eşarj ve Voltrun operatörlerinin ilan ettiği güncel AC / DC / HPC kWh tarifelerini ve TomTom kaynaklı anlık soket doluluğunu sürpriz yaşamadan inceleyin.',
+      icon: <Zap className="w-6 h-6 text-amber-500" />,
+      tag: 'Şeffaf Bilgi',
+      colSpan: 'md:col-span-1',
+      badge: 'Canlı Veri',
+      highlights: [
+        'Operatör bazlı kW tarife şeffaflığı',
+        'Müsait / Dolu anlık soket durumu',
+        'Apple Haritalar ve Google Haritalar yönlendirmesi',
       ],
       visual: null,
     },
@@ -117,14 +111,14 @@ export const Features: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
           <Badge variant="brand" size="md">
-            Benzersiz Yetenekler
+            Uygulama Yetenekleri
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-            Elektrikli Araç Yolculuklarını Kolaylaştıran Özellikler
+            Gerçek Veri ve Doğru Mühendislik ile Geliştirildi
           </h2>
           <p className="text-base text-ink-soft">
-            E-Route, sıradan bir harita uygulamasından fazlasıdır. Bataryanızın kapasitesine,
-            hava şartlarına ve gerçek şarj hızlarına göre sizi hedefinize en verimli şekilde ulaştırır.
+            E-Route, elektrikli araç sürüşünün gerçek zorluklarını çözmek için tasarlandı.
+            Otoyol sapma sürelerinden garajınızdaki aracın soket uyumuna kadar her detay düşünülmüştür.
           </p>
         </div>
 

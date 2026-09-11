@@ -55,7 +55,7 @@ export const Navbar: React.FC = () => {
                 <span className="inline-block w-2 h-2 rounded-full bg-brand animate-pulse" />
               </span>
               <span className="text-[10px] uppercase font-semibold tracking-wider text-ink-muted -mt-1">
-                Şarj & Navigasyon
+                Şarj & Rota Planlama
               </span>
             </div>
           </Link>

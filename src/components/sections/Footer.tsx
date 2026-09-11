@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Shield, FileText, ArrowUp } from 'lucide-react';
+import { Mail, Shield, FileText, ArrowUp, Route } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -36,8 +36,7 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="text-ink-muted text-xs sm:text-sm leading-relaxed max-w-sm">
-              Elektrikli araç kullanıcıları için 81 il genelinde şarj istasyonu bulma,
-              fiyat karşılaştırma ve bataryaya duyarlı akıllı rota planlama platformu.
+              Elektrikli araç kullanıcıları için şarj istasyonu bulma ve rota planlama mobil uygulaması.
             </p>
 
             <div className="flex items-center gap-2 text-xs text-ink-muted">
@@ -45,6 +44,12 @@ export const Footer: React.FC = () => {
               <a href="mailto:eroute.dev@gmail.com" className="hover:text-white transition-colors">
                 eroute.dev@gmail.com
               </a>
+            </div>
+
+            {/* Required Data Source Attributions */}
+            <div className="pt-2 text-[11px] text-ink-muted/70 space-y-1">
+              <p>© OpenStreetMap katkıcıları • OSRM Rota Motoru</p>
+              <p>İstasyon verisi: TomTom, Google Places ve Açık Veri Kaynakları</p>
             </div>
           </div>
 
@@ -56,17 +61,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs sm:text-sm text-ink-muted">
               <li>
                 <a href="#ozellikler" className="hover:text-brand transition-colors">
-                  Özellikler
+                  Uygulama Yetenekleri
                 </a>
               </li>
               <li>
                 <a href="#simulator" className="hover:text-brand transition-colors">
-                  Akıllı Rota Simülatörü
+                  Canlı Rota Simülasyonu
                 </a>
               </li>
               <li>
                 <a href="#arayuz" className="hover:text-brand transition-colors">
-                  Uygulama Ekranları
+                  Ekran Arayüzleri
                 </a>
               </li>
               <li>
@@ -107,7 +112,7 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li className="pt-2 text-[11px] text-ink-muted/80 leading-relaxed">
-                6698 sayılı KVKK ve ilgili mevzuat uyarınca kişisel verileriniz yalnızca uygulama işlevleri ve güvenlik amacıyla işlenmektedir.
+                6698 sayılı KVKK gereği konum verisi yalnızca uygulama ön planda çalışırken anlık olarak işlenir; arka planda konum izleme yapılmaz.
               </li>
             </ul>
           </div>

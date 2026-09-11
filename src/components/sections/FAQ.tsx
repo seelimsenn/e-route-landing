@@ -17,32 +17,32 @@ export const FAQ: React.FC = () => {
     {
       question: 'E-Route uygulamasını kullanmak ücretli mi?',
       answer:
-        'Hayır. E-Route mobil uygulaması sürücüler için tamamen ücretsizdir. Haritada istasyon aramak, rota oluşturmak ve soket detaylarını incelemek için herhangi bir abonelik veya kullanım ücreti ödemezsiniz.',
+        'Hayır. E-Route mobil uygulaması sürücüler için tamamen ücretsizdir. Haritada istasyon aramak, rota oluşturmak, filtreleri kullanmak ve istasyon detaylarını incelemek için herhangi bir ücret ödemezsiniz.',
     },
     {
-      question: 'Hangi şarj istasyonu operatörleri destekleniyor?',
+      question: 'Hangi harita ve rota altyapısı kullanılıyor?',
       answer:
-        'Türkiye genelinde hizmet veren ZES, Trugo, Eşarj, Voltrun, Sharz.net, Beefull, Aksa Şarj ve bağımsız lisanslı operatörlerin tamamı sisteme entegredir. Veriler sürekli taranarak güncellenir.',
+        'Harita gösterimi için Google Maps Platform (react-native-maps), rota hesaplamaları ve sürüş sapma süreleri için ise bağımsız self-hosted OSRM (Open Source Routing Machine) altyapısı kullanılmaktadır. Rota hesaplamalarında OpenStreetMap yol verileri esas alınır.',
     },
     {
-      question: 'Batarya ve menzil hesaplaması nasıl çalışıyor?',
+      question: 'Otoyol sapma süresi (Detour) nasıl hesaplanıyor?',
       answer:
-        'Garajınıza eklediğiniz elektrikli aracın batarya kapasitesi (kWh), motor gücü, hava sıcaklığı ve seçilen rotanın topoğrafik eğim verileri birleştirilir. Sistem hedefinize güvenli bir rezerv batarya ile (%15-%20) ulaşabilmeniz için en az sürede en yüksek güçte şarj alabileceğiniz DC durakları planlar.',
+        'Sıradan harita uygulamaları kuş uçuşu mesafeye bakar; bu da otoyol bariyerinin arkasındaki bir istasyonu "yakın" sanmanıza neden olabilir. E-Route, rotanıza dik 600m koridordaki istasyonlar için OSRM /table matrisiyle gerçek sürüş süresini hesaplar. Gidiş-dönüş sapması 10 dakikayı aşan istasyonları otomatik eler.',
     },
     {
-      question: 'Uygulama arka planda sürekli konum takibi yapar mı?',
+      question: 'Uygulama üzerinden şarj başlatma veya ödeme yapılıyor mu?',
       answer:
-        'Kesinlikle hayır. Gizlilik politikamız ve KVKK gereği konum bilginiz yalnızca uygulama açıkken ve siz arama/rota yaparken anlık kullanılır. E-Route arka planda konumunuzu izlemez veya profilinizi üçüncü taraf reklam ağlarıyla paylaşmaz.',
+        'Hayır. E-Route bir ödeme sistemi veya istasyon operatörü değildir; tarafsız bir şarj bulma ve rota asistanıdır. Operatörlerin (ZES, Trugo, Eşarj vb.) güncel kWh fiyatlarını ve TomTom canlı doluluk durumunu şeffaf bir şekilde listeler.',
     },
     {
-      question: 'İstasyon fiyatları ve soket müsaitlikleri ne sıklıkla güncelleniyor?',
+      question: 'Sesli yol tarifi var mı?',
       answer:
-        'İstasyonların soket durumları ve kWh birim fiyatları operatör veri akışları ve topluluk bildirimleriyle periyodik olarak canlı güncellenir. Bir istasyonda arıza veya bakım olduğunda harita üzerinde özel uyarı ikonu belirir.',
+        'E-Route NavScreen ekranı, direksiyon başındaki dikkat dağınıklığını önlemek için "sessiz canlı rehber" olarak tasarlanmıştır. Dönüş yönleri, cadde isimleri ve kalan metreler görsel manevra kartı (ManeuverBanner) ile aktarılır. Ayrıca tek dokunuşla harici Apple Haritalar veya Google Haritalar navigasyonuna geçiş yapabilirsiniz.',
     },
     {
-      question: 'Beta / TestFlight erken erişimine nasıl katılabilirim?',
+      question: 'Kayıt olmadan misafir olarak kullanabilir miyim?',
       answer:
-        'Sayfanın altındaki Erken Erişim formunu doldurarak e-posta adresinizi bırakabilirsiniz. Sırayla iOS TestFlight davetleri ve Android APK/Play Store erken erişim bağlantıları e-postanıza gönderilmektedir.',
+        'Evet. Uygulama girişinde "Misafir olarak devam et" seçeneğine tıklayarak hesap oluşturmadan doğrudan canlı haritayı açabilir ve yakınınızdaki istasyonları inceleyebilirsiniz. Garajınıza araç eklemek ve kişiselleştirilmiş rota çizmek için ise ücretsiz bir hesap oluşturmanız yeterlidir.',
     },
   ];
 
@@ -51,13 +51,13 @@ export const FAQ: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
           <Badge variant="brand" size="md">
-            Merak Edilenler
+            Açık ve Şeffaf
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Sıkça Sorulan Sorular
           </h2>
           <p className="text-base text-ink-soft">
-            E-Route ve elektrikli araç şarj yönetimi hakkında aklınıza takılan tüm soruların yanıtları.
+            E-Route mobil uygulamasının yetenekleri ve çalışma prensipleri hakkında merak ettikleriniz.
           </p>
         </div>
 
