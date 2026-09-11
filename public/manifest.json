@@ -1,0 +1,21 @@
+{
+  "name": "E-Route Elektrikli Araç Şarj & Rota",
+  "short_name": "E-Route",
+  "description": "Elektrikli araç kullanıcıları için şarj istasyonu bulma ve rota planlama mobil uygulaması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D2233",
+  "theme_color": "#0D2233",
+  "icons": [
+    {
+      "src": "/assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "196x196",
+      "type": "image/png"
+    }
+  ]
+}
