@@ -110,17 +110,17 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Hero Right Content (Real E-Route App Screenshot in Phone Frame) */}
-          <div className="lg:col-span-5 flex justify-center relative">
+          <div className="lg:col-span-5 flex flex-col items-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative w-[300px] sm:w-[330px]"
+              className="w-[290px] sm:w-[320px]"
             >
               {/* Phone Outer Chassis */}
-              <div className="relative rounded-[46px] p-3 bg-gradient-to-b from-[#1F2E3B] to-[#0A1620] shadow-2xl border-[3px] border-[#384C5C]/50">
+              <div className="rounded-[46px] p-3 bg-gradient-to-b from-[#1F2E3B] to-[#0A1620] shadow-2xl border-[3px] border-[#384C5C]/50">
                 {/* Real App Screenshot Image */}
-                <div className="relative rounded-[36px] overflow-hidden bg-white shadow-inner">
+                <div className="rounded-[36px] overflow-hidden bg-white shadow-inner">
                   <Image
                     src="/assets/screen-route.png"
                     alt="e-route Akıllı Rota Planlama Ekranı"
@@ -131,36 +131,34 @@ export const Hero: React.FC = () => {
                   />
                 </div>
               </div>
+            </motion.div>
 
-              {/* Floating Highlight Chip: Güzergah Boyunca İstasyon Taraması */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute top-6 -left-8 sm:-left-12 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-30"
-              >
-                <div className="w-8 h-8 rounded-xl bg-brand-soft flex items-center justify-center text-brand-dark shrink-0">
+            {/* Feature Badges cleanly positioned below phone (No overlapping/clipping) */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 w-full max-w-[340px]"
+            >
+              <div className="bg-white p-3 rounded-2xl shadow-resting border border-black/5 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-brand-soft flex items-center justify-center text-brand shrink-0">
                   <Navigation className="w-4 h-4" />
                 </div>
                 <div className="text-left">
                   <p className="text-[10px] text-ink-muted font-medium">Tüm Rota Boyunca</p>
                   <p className="text-xs font-bold text-ink">134 İstasyon Taraması</p>
                 </div>
-              </motion.div>
+              </div>
 
-              {/* Floating Highlight Chip: Minimum Sapma */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="absolute -bottom-3 -right-6 sm:-right-8 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-30"
-              >
-                <div className="w-8 h-8 rounded-xl bg-dc-soft flex items-center justify-center text-dc shrink-0">
+              <div className="bg-white p-3 rounded-2xl shadow-resting border border-black/5 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-dc-soft flex items-center justify-center text-dc shrink-0">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div className="text-left">
                   <p className="text-[10px] text-ink-muted font-medium">Otoyol Koridoru</p>
                   <p className="text-xs font-bold text-ink">Minimum Sapmayla Şarj</p>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>
