@@ -162,11 +162,6 @@ export const AppScreenshots: React.FC = () => {
                 <div className="relative w-[260px] sm:w-[290px]">
                   {/* Phone Chassis */}
                   <div className="relative rounded-[42px] p-2.5 bg-gradient-to-b from-[#1F2E3B] to-[#0A1620] shadow-2xl border-[3px] border-[#384C5C]/50">
-                    {/* Top Island */}
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-black rounded-full z-30 flex items-center justify-end px-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#102230] border border-white/20" />
-                    </div>
-
                     {/* Screenshot Container */}
                     <div className="relative rounded-[34px] overflow-hidden bg-white shadow-inner">
                       <Image

@@ -51,6 +51,11 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-ink-muted">
               <li>
+                <a href="#neden-eroute" className="hover:text-brand transition-colors">
+                  Neden e-route?
+                </a>
+              </li>
+              <li>
                 <a href="#ozellikler" className="hover:text-brand transition-colors">
                   Özellikler
                 </a>

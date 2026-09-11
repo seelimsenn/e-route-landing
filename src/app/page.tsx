@@ -2,6 +2,7 @@ import React from 'react';
 import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { StatsBar } from '@/components/sections/StatsBar';
+import { WhyDifferent } from '@/components/sections/WhyDifferent';
 import { Features } from '@/components/sections/Features';
 import { InteractiveDemo } from '@/components/sections/InteractiveDemo';
 import { AppScreenshots } from '@/components/sections/AppScreenshots';
@@ -16,6 +17,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <StatsBar />
+        <WhyDifferent />
         <Features />
         <InteractiveDemo />
         <AppScreenshots />

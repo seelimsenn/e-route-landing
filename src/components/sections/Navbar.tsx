@@ -20,6 +20,7 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const navLinks = [
+    { name: 'Neden e-route?', href: '#neden-eroute' },
     { name: 'Özellikler', href: '#ozellikler' },
     { name: 'Rota Simülasyonu', href: '#simulator' },
     { name: 'Ekranlar', href: '#ekranlar' },

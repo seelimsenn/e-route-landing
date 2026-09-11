@@ -40,9 +40,9 @@ export const Hero: React.FC = () => {
             >
               Menzil Kaygısına Son:{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-[#1A7753]">
-                Tüm Şarj İstasyonları
+                Tüm Rota Boyu İstasyonlar
               </span>{' '}
-              ve Akıllı Rota Cebinizde
+              ve Minimum Sapmayla Şarj
             </motion.h1>
 
             <motion.p
@@ -51,9 +51,9 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-base sm:text-lg text-ink-soft max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
-              Trugo, ZES, Eşarj, Otopriz ve Türkiye genelindeki tüm şarj ağlarını tek haritada
-              keşfedin. Aracınızın bataryasına ve soketine tam uyumlu istasyonları görün,
-              yolunuzdan sapmadan en ideal şarj duraklarıyla yola çıkın.
+              Klasik haritalar gibi sadece anlık çevrenizi değil; kalkıştan varışa kadar güzergah üzerindeki
+              bütün şarj istasyonlarını tek ekranda görün. Otoyoldan içeri sapmadan, doğrudan dinlenme
+              tesislerinde sıfır zaman kaybıyla şarjınızı planlayın.
             </motion.p>
 
             {/* CTAs */}
@@ -119,11 +119,6 @@ export const Hero: React.FC = () => {
             >
               {/* Phone Outer Chassis */}
               <div className="relative rounded-[46px] p-3 bg-gradient-to-b from-[#1F2E3B] to-[#0A1620] shadow-2xl border-[3px] border-[#384C5C]/50">
-                {/* Dynamic Island / Speaker Pill */}
-                <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-4 bg-black rounded-full z-30 flex items-center justify-end px-2.5">
-                  <div className="w-2 h-2 rounded-full bg-[#102230] border border-white/20" />
-                </div>
-
                 {/* Real App Screenshot Image */}
                 <div className="relative rounded-[36px] overflow-hidden bg-white shadow-inner">
                   <Image
@@ -137,32 +132,33 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
 
-              {/* Floating Highlight Chips */}
+              {/* Floating Highlight Chip: Güzergah Boyunca İstasyon Taraması */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-3 -left-5 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-20"
+                className="absolute top-6 -left-8 sm:-left-12 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-30"
               >
-                <div className="w-8 h-8 rounded-xl bg-brand-soft flex items-center justify-center text-brand-dark">
+                <div className="w-8 h-8 rounded-xl bg-brand-soft flex items-center justify-center text-brand-dark shrink-0">
                   <Navigation className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[10px] text-ink-muted font-medium">Güzergah Boyunca</p>
+                  <p className="text-[10px] text-ink-muted font-medium">Tüm Rota Boyunca</p>
                   <p className="text-xs font-bold text-ink">134 İstasyon Taraması</p>
                 </div>
               </motion.div>
 
+              {/* Floating Highlight Chip: Minimum Sapma */}
               <motion.div
                 animate={{ y: [0, 6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="absolute -bottom-3 -right-5 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-20"
+                className="absolute -bottom-3 -right-6 sm:-right-8 bg-white text-ink p-3 rounded-2xl shadow-floating border border-black/5 hidden sm:flex items-center gap-2.5 z-30"
               >
-                <div className="w-8 h-8 rounded-xl bg-dc-soft flex items-center justify-center text-dc">
+                <div className="w-8 h-8 rounded-xl bg-dc-soft flex items-center justify-center text-dc shrink-0">
                   <Zap className="w-4 h-4" />
                 </div>
                 <div className="text-left">
-                  <p className="text-[10px] text-ink-muted font-medium">Tek Dokunuşla</p>
-                  <p className="text-xs font-bold text-ink">Apple & Google Haritalar</p>
+                  <p className="text-[10px] text-ink-muted font-medium">Otoyol Koridoru</p>
+                  <p className="text-xs font-bold text-ink">Minimum Sapmayla Şarj</p>
                 </div>
               </motion.div>
             </motion.div>
