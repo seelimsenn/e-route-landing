@@ -5,13 +5,15 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
+        PORT: ${APP_PORT:-${PORT:-3000}}
     container_name: eroute-landing
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-${PORT:-3000}}:${APP_PORT:-${PORT:-3000}}"
     environment:
       - NODE_ENV=production
-      - PORT=3000
+      - PORT=${APP_PORT:-${PORT:-3000}}
+      - APP_PORT=${APP_PORT:-${PORT:-3000}}
       - HOSTNAME=0.0.0.0
       - NEXT_PUBLIC_TURNSTILE_SITE_KEY=${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
@@ -22,3 +24,4 @@ services:
         required: false
       - path: .env.local
         required: false
+
