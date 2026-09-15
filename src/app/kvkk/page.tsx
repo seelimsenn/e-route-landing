@@ -42,7 +42,7 @@ export default function KvkkPage() {
                 Kişisel Verilerin Korunması ve İşlenmesi Aydınlatma Metni
               </h1>
               <p className="text-xs text-ink-muted mt-2">
-                Son Güncelleme: 11 Eylül 2026 • Versiyon: 1.0.0
+                Son Güncelleme: 15 Eylül 2026 • Versiyon: 1.1.0
               </p>
             </div>
 
@@ -53,10 +53,10 @@ export default function KvkkPage() {
                   1. Veri Sorumlusunun Kimliği
                 </h2>
                 <p>
-                  6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca, <strong>E-Route</strong> geliştirici ekibi (&ldquo;Veri Sorumlusu&rdquo; veya &ldquo;Biz&rdquo;) olarak, mobil uygulamamız ve bağlantılı internet servislerimizi kullanan siz değerli kullanıcılarımızın kişisel verilerini Kanun&apos;a uygun olarak işlemekte, saklamakta ve korumaktayız.
+                  6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca, E-Route mobil uygulamasını ve eroute.tr internet sitesini geliştiren ve sunan <strong>Melik Mirza Çelik</strong> ve <strong>Selim Şen</strong> (birlikte &ldquo;Veri Sorumlusu&rdquo; veya &ldquo;Biz&rdquo;), kişisel verilerinizi Kanun&apos;a uygun olarak işlemekte, saklamakta ve korumaktadır.
                 </p>
                 <div className="bg-[#F1F4F6] p-4 rounded-xl text-xs space-y-1 text-ink">
-                  <p><strong>Veri Sorumlusu İletişim:</strong> E-Route Geliştirici Ekibi</p>
+                  <p><strong>Veri Sorumlusu:</strong> Melik Mirza Çelik ve Selim Şen</p>
                   <p><strong>E-posta:</strong> eroute.dev@gmail.com</p>
                 </div>
               </section>
@@ -70,7 +70,7 @@ export default function KvkkPage() {
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Kimlik ve İletişim Bilgileri:</strong> Ad, soyad, e-posta adresi, Firebase kimlik belirteci (UID).
+                    <strong>Kimlik ve İletişim Bilgileri:</strong> Ad, e-posta adresi, Firebase kullanıcı kimliği (UID). Misafir kullanımda yalnız geçici, anonim bir kullanıcı kimliği oluşturulur.
                   </li>
                   <li>
                     <strong>Araç ve Donanım Bilgileri:</strong> Sisteme isteğe bağlı olarak kaydettiğiniz elektrikli araç markası, modeli, batarya kapasitesi (kWh), maksimum DC şarj gücü ve soket tipi (CCS2, Tip 2).
@@ -79,13 +79,16 @@ export default function KvkkPage() {
                     <strong>Konum Verisi:</strong> Yalnızca uygulama açıkken ve açık izninizle alınan hassas GPS cihaz konumu. Konum verisi yakındaki şarj istasyonlarını listelemek, mesafe hesaplamak ve navigasyon sağlamak amacıyla anlık işlenir. <em>E-Route arka planda konum izlemesi yapmaz.</em>
                   </li>
                   <li>
-                    <strong>Kullanım ve Tercih Verileri:</strong> Arama yapılan istasyonlar, planlanan rotalar, seçilen şarj filtreleri.
+                    <strong>Arama ve Rota Verileri:</strong> Aranan yer ve istasyonlar, rota başlangıç/varış noktaları. Bu bilgiler hesabınıza kaydedilmez; son aramalar yalnız cihazınızda tutulur.
                   </li>
                   <li>
-                    <strong>Kullanıcı İçerikleri:</strong> İstasyonlara verilen puanlar, yorumlar ve topluluk güvenliği için iletilen şikâyet kayıtları.
+                    <strong>Kullanıcı İçerikleri:</strong> İstasyonlara verilen puanlar, yorumlar, topluluk güvenliği için iletilen şikâyet kayıtları ve engellenen kullanıcılar.
                   </li>
                   <li>
-                    <strong>Teknik ve Cihaz Güvenliği Verileri:</strong> Uygulamanın güvenli çalışması, hata ayıklama ve bot koruması (Cloudflare Turnstile) amacıyla sınırlı IP adresi, cihaz modeli, işletim sistemi sürümü ve çökme kayıtları.
+                    <strong>Teknik Veriler:</strong> Hizmet sağlayıcılara yapılan isteklerde doğal olarak iletilen IP adresi, cihaz/işletim sistemi bilgisi ve istek zamanı. Uygulamada reklam, analitik veya takip aracı bulunmaz.
+                  </li>
+                  <li>
+                    <strong>İnternet Sitesi İletişim Formu:</strong> eroute.tr üzerindeki formu doldurursanız ad, e-posta, şehir, araç modeli ve mesajınız; bot koruması için Cloudflare Turnstile tarafından işlenen sınırlı teknik veriler.
                   </li>
                 </ul>
               </section>
@@ -133,10 +136,19 @@ export default function KvkkPage() {
                   Kişisel verileriniz, temel hizmetlerin sağlanabilmesi için gerekli teknik altyapı sağlayıcılarına aktarılmaktadır:
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
-                  <li><strong>Google Firebase:</strong> Kimlik doğrulama, kullanıcı profili ve veri tabanı barındırma hizmetleri.</li>
-                  <li><strong>Google Maps & TomTom:</strong> Harita görselleştirme, istasyon aramaları ve coğrafi kodlama.</li>
-                  <li><strong>Cloudflare:</strong> Form ve bot saldırılarını engelleme (Turnstile).</li>
+                  <li><strong>Google Firebase (Google LLC):</strong> Kimlik doğrulama, kullanıcı profili ve veri tabanı barındırma.</li>
+                  <li><strong>Google Maps Platform (Google LLC):</strong> Harita gösterimi.</li>
+                  <li><strong>TomTom:</strong> Yer/istasyon araması ve istasyon müsaitlik bilgisi (arama metni ve harita bölgesi iletilir).</li>
+                  <li><strong>Open Charge Map:</strong> Yedek istasyon verisi.</li>
+                  <li><strong>OSRM rota sunucusu:</strong> Rota hesaplaması için başlangıç, varış ve ara nokta koordinatları.</li>
+                  <li><strong>Cloudflare ve Resend:</strong> Yalnız internet sitesindeki iletişim formu için bot koruması ve e-posta iletimi.</li>
                 </ul>
+                <p>
+                  <strong>Yurt dışına aktarım:</strong> Bu hizmet sağlayıcıların sunucuları Türkiye dışında (ağırlıklı olarak ABD ve Avrupa Birliği) bulunabilir. Kişisel verileriniz, hizmetin sunulabilmesi için KVKK&apos;nın 9. maddesine uygun olarak, sağlayıcıların standart sözleşme ve veri koruma taahhütleri çerçevesinde yurt dışına aktarılır.
+                </p>
+                <p>
+                  Verilerinizi aktardığımız tüm üçüncü taraflardan, bu metinde ve Gizlilik Sözleşmesi&apos;nde belirtilenle aynı veya eşdeğer düzeyde koruma sağlamalarını bekler, yalnız bu düzeyi taahhüt eden sağlayıcılarla çalışırız.
+                </p>
                 <p className="text-xs italic">
                   *Kişisel verileriniz hiçbir surette pazarlama veya reklam profillemesi amacıyla üçüncü kişilere satılmaz veya devredilmez.
                 </p>
@@ -147,7 +159,10 @@ export default function KvkkPage() {
                   5. Verilerin Saklanması ve Silinmesi (Hesap Silme)
                 </h2>
                 <p>
-                  Hesap ve araç verileriniz, üyeliğiniz devam ettiği sürece güvenli bulut ortamında saklanır. Kullanıcılar diledikleri an uygulama içindeki <strong>Profil → Ayarlar → Hesabı Sil</strong> adımlarını takip ederek tüm kişisel verilerinin kalıcı olarak silinmesini talep edebilirler. Hesap silme işlemi gerçekleştikten sonra kullanıcıya ait profil, araçlar, puanlar ve arama kayıtları sistemden geri döndürülemez biçimde kaldırılır.
+                  Hesap ve araç verileriniz, üyeliğiniz devam ettiği sürece güvenli bulut ortamında saklanır. Kullanıcılar diledikleri an uygulama içindeki <strong>Profil → Ayarlar → Hesabı Sil</strong> adımlarını takip ederek tüm kişisel verilerinin kalıcı olarak silinmesini talep edebilirler. Hesap silme işlemi gerçekleştikten sonra kullanıcıya ait hesap kaydı, profil, araçlar, puanlar, yorumlar, engeller ve gönderilen şikâyetler sistemden geri döndürülemez biçimde kaldırılır.
+                </p>
+                <p>
+                  Misafir kullanımda oluşturulan geçici anonim hesap ve ona bağlı engel/şikâyet kayıtları, misafir modundan çıkıp giriş ekranına dönüldüğünde (uygulamada <strong>Misafir → Giriş yap veya hesap oluştur</strong>) silinir. Konum verisi saklanmaz. Açık rızaya dayanan konum iznini dilediğiniz an cihazınızın Ayarlar bölümünden geri alabilirsiniz.
                 </p>
               </section>
 

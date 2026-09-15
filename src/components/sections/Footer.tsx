@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Shield, FileText, ArrowUp, Route } from 'lucide-react';
+import { Mail, Shield, FileText, ArrowUp, LifeBuoy, ScrollText } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -105,6 +105,24 @@ export const Footer: React.FC = () => {
                 >
                   <Shield className="w-3.5 h-3.5 text-brand" />
                   <span>Gizlilik Sözleşmesi & Politikası</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/kullanim-kosullari"
+                  className="hover:text-brand transition-colors flex items-center gap-1.5"
+                >
+                  <ScrollText className="w-3.5 h-3.5 text-brand" />
+                  <span>Kullanım Koşulları</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destek"
+                  className="hover:text-brand transition-colors flex items-center gap-1.5"
+                >
+                  <LifeBuoy className="w-3.5 h-3.5 text-brand" />
+                  <span>Destek</span>
                 </Link>
               </li>
               <li className="pt-2 text-[11px] text-ink-muted/80 leading-relaxed">

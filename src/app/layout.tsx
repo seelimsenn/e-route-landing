@@ -8,7 +8,7 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://e-route.app';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://eroute.tr';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

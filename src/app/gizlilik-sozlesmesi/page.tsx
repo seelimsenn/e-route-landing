@@ -42,13 +42,15 @@ export default function PrivacyPolicyPage() {
                 E-Route Gizlilik Sözleşmesi ve Politikası
               </h1>
               <p className="text-xs text-ink-muted mt-2">
-                Son güncelleme: 11 Eylül 2026 • Versiyon: 1.0.0
+                Son güncelleme: 15 Eylül 2026 • Versiyon: 1.1.0
               </p>
             </div>
 
             <div className="space-y-8 text-sm sm:text-base text-ink-soft leading-relaxed">
               <p className="text-ink font-medium leading-relaxed bg-[#F8FAFC] p-4 rounded-xl border border-black/5">
-                E-Route, elektrikli araç kullanıcılarının şarj istasyonlarını bulmasına, istasyon bilgilerini incelemesine, araç uyumluluğunu değerlendirmesine ve rota oluşturmasına yardımcı olan bir mobil uygulamadır. Bu politika, E-Route kullanılırken hangi verilerin işlendiğini, bu verilerin neden kullanıldığını ve kullanıcıların seçeneklerini açıklar.
+                E-Route, elektrikli araç kullanıcılarının şarj istasyonlarını bulmasına, istasyon bilgilerini incelemesine, araç uyumluluğunu değerlendirmesine ve rota oluşturmasına yardımcı olan bir mobil uygulamadır. Uygulama Melik Mirza Çelik ve Selim Şen tarafından geliştirilir ve sunulur. Bu politika, E-Route kullanılırken hangi verilerin nasıl toplandığını, neden kullanıldığını, kimlerle paylaşıldığını, ne kadar saklandığını ve kullanıcıların seçeneklerini açıklar. Kişisel verilerin işlenmesine ilişkin ayrıntılı bilgi için{' '}
+                <Link href="/kvkk" className="text-brand underline">KVKK Aydınlatma Metni</Link>&apos;ne, kullanım kuralları için{' '}
+                <Link href="/kullanim-kosullari" className="text-brand underline">Kullanım Koşulları</Link>&apos;na bakın.
               </p>
 
               <section className="space-y-3">
@@ -61,7 +63,11 @@ export default function PrivacyPolicyPage() {
                 <ul className="space-y-2.5 pt-1">
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Hesap Bilgileri:</span>
-                    <span>Ad, e-posta adresi, Firebase kullanıcı kimliği ve hesap oluşturma/giriş bilgileri. Şifreniz E-Route tarafından okunmaz veya saklanmaz; kimlik doğrulama doğrudan Google Firebase Authentication tarafından yürütülür.</span>
+                    <span>Ad, e-posta adresi, Firebase kullanıcı kimliği ve hesap oluşturma/giriş bilgileri. Şifreniz E-Route tarafından okunmaz veya saklanmaz; kimlik doğrulama doğrudan Google Firebase Authentication tarafından yürütülür. Kayıt sırasında girdiğiniz bilgiler doğrudan sizden toplanır.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="font-bold text-ink min-w-[140px] shrink-0">• Misafir Kullanım:</span>
+                    <span>&ldquo;Misafir olarak devam et&rdquo; seçildiğinde ad veya e-posta istenmez; yalnız geçici, anonim bir Firebase kullanıcı kimliği oluşturulur.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Araç Bilgileri:</span>
@@ -73,7 +79,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Arama & Rota:</span>
-                    <span>Aradığınız yer veya istasyon, rota başlangıç ve varış noktaları ile rota üzerindeki istasyon sorguları.</span>
+                    <span>Aradığınız yer veya istasyon, rota başlangıç ve varış noktaları ile rota üzerindeki istasyon sorguları. Bunlar sonucu hesaplamak için ilgili hizmet sağlayıcıya iletilir, hesabınıza kaydedilmez; son aramalar yalnız cihazınızda tutulur.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Kullanıcı İçeriği:</span>
@@ -89,7 +95,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Teknik Veriler:</span>
-                    <span>Hizmetlerin güvenliği ve çalışması için IP adresi, cihaz/uygulama bilgisi, istek zamanı ve hata kayıtları gibi sınırlı teknik bilgiler.</span>
+                    <span>Hizmet sağlayıcılara yapılan isteklerde doğal olarak iletilen IP adresi, cihaz/uygulama bilgisi ve istek zamanı gibi sınırlı teknik bilgiler. Uygulamada reklam, analitik veya takip SDK&apos;sı yoktur.</span>
                   </li>
                 </ul>
               </section>
@@ -127,7 +133,9 @@ export default function PrivacyPolicyPage() {
                     <strong>Google Firebase (Authentication ve Cloud Firestore):</strong> Hesap, profil, araç, puan, yorum ve topluluk güvenliği verilerinin kimlik doğrulaması ve güvenli saklanması.
                   </div>
                   <div className="p-3 bg-[#F8FAFC] rounded-xl border border-black/5">
-                    <strong>Google Maps Platform:</strong> Mobil haritanın gösterilmesi ve navigasyon haritası.
+                    <strong>Google Maps Platform:</strong> Mobil haritanın gösterilmesi ve navigasyon haritası. Google Haritalar özelliklerinin kullanımı{' '}
+                    <a href="https://maps.google.com/help/terms_maps/" className="text-brand underline" target="_blank" rel="noopener noreferrer">Google Haritalar Ek Hizmet Şartları</a>{' '}ve{' '}
+                    <a href="https://policies.google.com/privacy" className="text-brand underline" target="_blank" rel="noopener noreferrer">Google Gizlilik Politikası</a>&apos;na tabidir.
                   </div>
                   <div className="p-3 bg-[#F8FAFC] rounded-xl border border-black/5">
                     <strong>TomTom:</strong> Yer/istasyon araması, istasyon bilgileri, anlık müsaitlik bilgileri ve gerekli harita atıfları.
@@ -139,6 +147,9 @@ export default function PrivacyPolicyPage() {
                     <strong>OpenStreetMap & OSRM:</strong> Yol verisi ve açık kaynak rota hesaplama motoru.
                   </div>
                 </div>
+                <p>
+                  Bu hizmetlerin sunucuları Türkiye dışında bulunabilir; veriler yalnız hizmetin sunulması için gerekli ölçüde aktarılır. Verilerinizi paylaştığımız her üçüncü tarafın, bu politikada belirtilen ve App Store kurallarının gerektirdiği korumayla <strong>aynı veya eşdeğer düzeyde koruma</strong> sağlamasını şart koşar; yalnız bu korumayı taahhüt eden sağlayıcılarla çalışırız.
+                </p>
               </section>
 
               <section className="space-y-3">
@@ -151,10 +162,13 @@ export default function PrivacyPolicyPage() {
                 <div className="p-4 rounded-xl bg-[#F1F4F6] border border-black/5 text-xs text-ink space-y-2">
                   <p className="font-bold text-ink text-sm">Uygulama İçi Hesap Silme:</p>
                   <p>
-                    Hesabınızı dilediğiniz an uygulama içerisindeki <strong>Profil → Ayarlar → Hesabı Sil</strong> adımlarını izleyerek tek tıkla silebilirsiniz.
+                    Hesabınızı dilediğiniz an uygulama içerisindeki <strong>Profil → Ayarlar → Hesabı sil</strong> adımlarını izleyerek (güvenlik için şifrenizi girip onaylayarak) silebilirsiniz.
                   </p>
                   <p className="text-ink-soft">
-                    Hesap silme işlemi; hesap kaydınızı, profilinizi, kayıtlı araçlarınızı, puanlarınızı, yorumlarınızı ve gönderdiğiniz şikâyetleri kalıcı olarak siler.
+                    Hesap silme işlemi; hesap kaydınızı, profilinizi, kayıtlı araçlarınızı, puanlarınızı, yorumlarınızı, engellerinizi ve gönderdiğiniz şikâyetleri kalıcı olarak siler.
+                  </p>
+                  <p className="text-ink-soft">
+                    Misafir kullanımda oluşturulan geçici hesap ve ona bağlı engel/şikâyet kayıtları, <strong>Misafir → Giriş yap veya hesap oluştur</strong> ile misafir modundan çıkıldığında silinir. Konum verisi saklanmaz. Uygulamaya erişemiyorsanız silme talebinizi eroute.dev@gmail.com adresine iletebilirsiniz.
                   </p>
                 </div>
               </section>
@@ -164,7 +178,7 @@ export default function PrivacyPolicyPage() {
                   5. İzinler ve Kullanıcı Seçenekleri
                 </h2>
                 <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
-                  <li>Konum iznini vermeyebilir veya işletim sistemi (iOS / Android) Ayarları&apos;ndan daha sonra kapatabilirsiniz. Konuma bağlı yakın istasyon ve rota özellikleri bu durumda sınırlı çalışabilir.</li>
+                  <li>Konum iznini vermeyebilir veya verdiğiniz izni (rızanızı) işletim sistemi (iOS / Android) Ayarları&apos;ndan dilediğiniz an geri alabilirsiniz. Konuma bağlı yakın istasyon ve rota özellikleri bu durumda sınırlı çalışabilir; istasyonlar il seçerek yine görüntülenebilir.</li>
                   <li>Yorum yazmak ve dijital garaja araç profili kaydetmek tamamen isteğe bağlıdır.</li>
                   <li>Başka bir kullanıcıyı engelleyebilir ve uygunsuz içeriği şikâyet edebilirsiniz.</li>
                   <li>Verilerinize erişme, düzeltme veya silme talepleriniz için bizimle her zaman iletişime geçebilirsiniz.</li>
@@ -176,7 +190,7 @@ export default function PrivacyPolicyPage() {
                   6. Güvenlik Standartları
                 </h2>
                 <p>
-                  Verileri yetkisiz erişim, değişiklik, açıklama veya kayba karşı korumak için endüstri standardı şifreleme (TLS/HTTPS), güvenli token kimlik doğrulaması ve Cloudflare koruması gibi teknik ve idari tedbirler uygulanmaktadır.
+                  Verileri yetkisiz erişim, değişiklik, açıklama veya kayba karşı korumak için endüstri standardı şifreleme (TLS/HTTPS), güvenli token kimlik doğrulaması ve sahiplik kontrollü veri tabanı erişim kuralları gibi teknik ve idari tedbirler uygulanmaktadır.
                 </p>
               </section>
 
