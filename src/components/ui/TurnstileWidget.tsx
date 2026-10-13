@@ -16,7 +16,8 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
   onExpire,
   className = '',
 }) => {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+  const siteKey =
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
 
   return (
     <div className={`my-2 flex justify-center ${className}`}>
@@ -27,7 +28,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         onExpire={onExpire}
         options={{
           theme: 'light',
-          size: 'normal',
+          size: 'compact',
           language: 'tr',
         }}
       />

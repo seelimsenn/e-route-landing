@@ -39,7 +39,12 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: [
+          'var(--font-manrope)',
+          'system-ui',
+          '-apple-system',
+          'sans-serif',
+        ],
       },
       boxShadow: {
         resting: '0 2px 8px rgba(13, 34, 51, 0.04)',

@@ -7,7 +7,7 @@ const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || 'eroute.dev@gmail.c
 
 export async function sendContactEmail(data: ContactFormData): Promise<{ success: boolean; messageId?: string; error?: string }> {
   const interestLabels: Record<string, string> = {
-    beta_access: '🚀 Erken Erişim / TestFlight Bekleme Listesi',
+    beta_access: 'Uygulamaya erişim hakkında bilgi',
     partnership: '🤝 İstasyon Operatörü / İş Ortaklığı',
     support: '🛠️ Teknik Destek / Geri Bildirim',
     general: '💬 Genel İletişim',
@@ -59,12 +59,7 @@ export async function sendContactEmail(data: ContactFormData): Promise<{ success
   `;
 
   if (!resend) {
-    console.log('[DEV SIMULATION] Email would be sent with:', {
-      to: recipientEmail,
-      subject,
-      data,
-    });
-    return { success: true, messageId: `dev-mock-${Date.now()}` };
+    return { success: false, error: 'E-posta servisi yapılandırılmamış.' };
   }
 
   try {
