@@ -1,31 +1,25 @@
-import React from 'react';
 import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
-import { StatsBar } from '@/components/sections/StatsBar';
-import { WhyDifferent } from '@/components/sections/WhyDifferent';
+import { ProductJourney } from '@/components/sections/ProductJourney';
 import { Features } from '@/components/sections/Features';
-import { InteractiveDemo } from '@/components/sections/InteractiveDemo';
-import { AppScreenshots } from '@/components/sections/AppScreenshots';
 import { FAQ } from '@/components/sections/FAQ';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { Footer } from '@/components/sections/Footer';
+import { getSiteContent } from '@/lib/content';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getSiteContent();
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <StatsBar />
-        <WhyDifferent />
-        <Features />
-        <InteractiveDemo />
-        <AppScreenshots />
-        <FAQ />
-        <ContactSection />
+      <Navbar logo={content.media.logo} />
+      <main id="main-content">
+        <Hero content={content.hero} media={content.media} />
+        <ProductJourney content={content.journey} media={content.media} />
+        <Features content={content.features} media={content.media} />
+        <FAQ content={content.faq} />
+        <ContactSection content={content.contact} />
       </main>
-      <Footer />
+      <Footer content={content.footer} logo={content.media.logo} />
     </>
   );
 }
-

@@ -5,15 +5,23 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle2, AlertCircle, Mail, Sparkles, ShieldCheck } from 'lucide-react';
+import {
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Mail,
+  Sparkles,
+  ShieldCheck,
+} from 'lucide-react';
 import { contactFormSchema, ContactFormData } from '@/lib/schema';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Badge } from '@/components/ui/Badge';
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget';
+import type { SiteContent } from '@/lib/content';
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<{ content: SiteContent['contact'] }> = ({ content }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -68,14 +76,19 @@ export const ContactSection: React.FC = () => {
       reset();
       setTurnstileToken('');
     } catch (err: any) {
-      setServerError(err.message || 'Bağlantı hatası oluştu, lütfen tekrar deneyin.');
+      setServerError(
+        err.message || 'Bağlantı hatası oluştu, lütfen tekrar deneyin.'
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="iletisim" className="py-24 bg-white relative overflow-hidden">
+    <section
+      id="iletisim"
+      className="contact-section py-24 bg-white relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#0D2233] rounded-3xl p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl border border-white/10">
           {/* Ambient Glows */}
@@ -86,17 +99,15 @@ export const ContactSection: React.FC = () => {
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-6">
               <Badge variant="brand" size="md">
-                Erken Erişim & İletişim
+                {content.badge}
               </Badge>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                e-route ile Yola Çıkmaya Hazır mısınız?
+                {content.title}
               </h2>
 
               <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
-                TestFlight (iOS) ve Google Play Beta sürümlerimize ilk katılanlardan olun.
-                Geri bildirimlerinizle Türkiye&apos;nin en gelişmiş elektrikli araç navigasyonunu
-                birlikte şekillendirelim.
+                {content.description}
               </p>
 
               <div className="space-y-4 pt-4">
@@ -105,8 +116,12 @@ export const ContactSection: React.FC = () => {
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-white">Öncelikli TestFlight Daveti</h4>
-                    <p className="text-xs text-ink-muted">Yeni güncellemeleri herkesten önce deneyimleyin.</p>
+                    <h4 className="font-semibold text-white">
+                      {content.accessTitle}
+                    </h4>
+                    <p className="text-xs text-ink-muted">
+                      {content.accessText}
+                    </p>
                   </div>
                 </div>
 
@@ -115,9 +130,14 @@ export const ContactSection: React.FC = () => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-white">Doğrudan Ekip Desteği</h4>
+                    <h4 className="font-semibold text-white">
+                      {content.feedbackTitle}
+                    </h4>
                     <p className="text-xs text-ink-muted">
-                      İstasyon veya rota bildirimleriniz için: <span className="text-brand font-medium">eroute.dev@gmail.com</span>
+                      {content.feedbackText}{' '}
+                      <span className="text-brand font-medium">
+                        {content.email}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -127,8 +147,10 @@ export const ContactSection: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-white">Cloudflare Turnstile Koruması</h4>
-                    <p className="text-xs text-ink-muted">Verileriniz KVKK standartlarına göre korunur.</p>
+                    <h4 className="font-semibold text-white">{content.privacyTitle}</h4>
+                    <p className="text-xs text-ink-muted">
+                      {content.privacyText}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -141,12 +163,15 @@ export const ContactSection: React.FC = () => {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
+                    role="status"
                     className="py-12 text-center space-y-4"
                   >
                     <div className="w-16 h-16 rounded-full bg-brand-soft text-brand-dark flex items-center justify-center mx-auto shadow-inner">
                       <CheckCircle2 className="w-8 h-8 text-brand" />
                     </div>
-                    <h3 className="text-2xl font-bold text-ink">Teşekkürler!</h3>
+                    <h3 className="text-2xl font-bold text-ink">
+                      Teşekkürler!
+                    </h3>
                     <p className="text-ink-soft text-sm max-w-md mx-auto">
                       {submitSuccess}
                     </p>
@@ -159,7 +184,10 @@ export const ContactSection: React.FC = () => {
                     </Button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left">
+                  <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="space-y-4 text-left"
+                  >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input
                         label="Ad Soyad *"
@@ -192,17 +220,27 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-ink-soft mb-1.5">
+                      <label
+                        htmlFor="interest-type"
+                        className="block text-xs font-semibold text-ink-soft mb-1.5"
+                      >
                         Konu / Talep Türü
                       </label>
                       <select
+                        id="interest-type"
                         {...register('interestType')}
                         className="w-full bg-white text-ink text-sm rounded-md border border-black/10 hover:border-black/20 p-2.5 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                       >
-                        <option value="beta_access">🚀 Erken Erişim / TestFlight Bekleme Listesi</option>
-                        <option value="partnership">🤝 Şarj Ağı Operatörü / İş Ortaklığı</option>
-                        <option value="support">🛠️ Geri Bildirim & Hata Bildirimi</option>
-                        <option value="general">💬 Genel Bilgi & Destek</option>
+                        <option value="beta_access">
+                          Uygulamaya erişim hakkında bilgi
+                        </option>
+                        <option value="partnership">
+                          Şarj ağı operatörü / İş ortaklığı
+                        </option>
+                        <option value="support">
+                          Geri bildirim / Hata bildirimi
+                        </option>
+                        <option value="general">Genel bilgi / Destek</option>
                       </select>
                       {errors.interestType?.message && (
                         <p className="mt-1 text-xs text-red-600 font-medium">
@@ -229,14 +267,23 @@ export const ContactSection: React.FC = () => {
                         />
                         <span className="text-xs text-ink-soft leading-tight">
                           Kişisel verilerimin{' '}
-                          <Link href="/kvkk" target="_blank" className="text-brand font-semibold hover:underline">
+                          <Link
+                            href="/kvkk"
+                            target="_blank"
+                            className="text-brand font-semibold hover:underline"
+                          >
                             KVKK Aydınlatma Metni
                           </Link>{' '}
                           ve{' '}
-                          <Link href="/gizlilik-sozlesmesi" target="_blank" className="text-brand font-semibold hover:underline">
+                          <Link
+                            href="/gizlilik-sozlesmesi"
+                            target="_blank"
+                            className="text-brand font-semibold hover:underline"
+                          >
                             Gizlilik Sözleşmesi
                           </Link>{' '}
-                          kapsamında işlenmesini ve benimle iletişime geçilmesini onaylıyorum.
+                          kapsamında işlenmesini ve benimle iletişime
+                          geçilmesini onaylıyorum.
                         </span>
                       </label>
                       {errors.kvkkConsent?.message && (
@@ -248,7 +295,11 @@ export const ContactSection: React.FC = () => {
 
                     {/* Cloudflare Turnstile */}
                     <div className="pt-1">
-                      <TurnstileWidget onSuccess={handleTurnstileSuccess} />
+                      <TurnstileWidget
+                        onSuccess={handleTurnstileSuccess}
+                        onExpire={() => handleTurnstileSuccess('')}
+                        onError={() => handleTurnstileSuccess('')}
+                      />
                       {errors.turnstileToken?.message && (
                         <p className="text-center text-xs text-red-600 font-medium">
                           {errors.turnstileToken.message}
@@ -257,7 +308,10 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     {serverError && (
-                      <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                      <div
+                        role="alert"
+                        className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2"
+                      >
                         <AlertCircle className="w-4 h-4 shrink-0" />
                         <span>{serverError}</span>
                       </div>

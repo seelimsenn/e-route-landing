@@ -22,3 +22,7 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Runtime admin credentials; generated from environment variables.
+data/admin-users.json
+data/uploads/

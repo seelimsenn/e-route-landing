@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Mesajınız kaydedildi fakat e-posta iletiminde gecikme yaşandı.',
+          error: 'Mesajınız iletilemedi. Lütfen tekrar deneyin veya eroute.dev@gmail.com adresine yazın.',
         },
         { status: 500 }
       );

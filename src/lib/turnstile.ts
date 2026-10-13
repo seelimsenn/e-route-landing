@@ -1,49 +1,41 @@
-/**
- * Cloudflare Turnstile Token Verification Utility
- */
+/** Verify on the server; a missing key or unavailable service is not verification. */
 export async function verifyTurnstileToken(
   token: string,
   remoteip?: string
 ): Promise<{ success: boolean; errorCodes?: string[] }> {
   const secretKey = process.env.TURNSTILE_SECRET_KEY;
-
-  // Development bypass if using standard test secret or missing key in dev
-  if (!secretKey || secretKey === '1x0000000000000000000000000000000AA') {
-    if (token === 'XXXX.DUMMY.TOKEN.XXXX' || token.startsWith('1x') || !secretKey) {
-      return { success: true };
-    }
+  if (!secretKey || !token) {
+    return { success: false, errorCodes: ['missing-configuration-or-token'] };
   }
-
+  if (
+    process.env.NODE_ENV === 'production' &&
+    secretKey === '1x0000000000000000000000000000000AA'
+  ) {
+    return { success: false, errorCodes: ['test-key-in-production'] };
+  }
   try {
-    const formData = new URLSearchParams();
-    formData.append('secret', secretKey || '1x0000000000000000000000000000000AA');
-    formData.append('response', token);
-    if (remoteip) {
-      formData.append('remoteip', remoteip);
-    }
-
+    const formData = new URLSearchParams({
+      secret: secretKey,
+      response: token,
+    });
+    if (remoteip) formData.append('remoteip', remoteip);
     const response = await fetch(
       'https://challenges.cloudflare.com/turnstile/v0/siteverify',
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: formData.toString(),
+        signal: AbortSignal.timeout(10000),
       }
     );
-
+    if (!response.ok)
+      return { success: false, errorCodes: ['verification-http-failed'] };
     const outcome = await response.json();
     return {
       success: outcome.success === true,
       errorCodes: outcome['error-codes'],
     };
-  } catch (error) {
-    console.error('Turnstile verification failed to execute:', error);
-    // In local non-production environment, allow pass-through if Cloudflare unreachable
-    if (process.env.NODE_ENV !== 'production') {
-      return { success: true };
-    }
+  } catch {
     return { success: false, errorCodes: ['verification-fetch-failed'] };
   }
 }

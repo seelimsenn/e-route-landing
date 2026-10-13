@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-20 bg-[#F8FAFC]">
+      <main id="main-content" className="pt-28 pb-20 bg-[#F8FAFC]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb / Back */}
           <div className="mb-6">
