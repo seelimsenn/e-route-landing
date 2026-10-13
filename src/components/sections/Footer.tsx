@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import type { SiteContent } from '@/lib/content';
 
-export function Footer() {
+const defaultContent: SiteContent['footer'] = { tagline: 'Enerjini bul, yoluna devam et.', email: 'eroute.dev@gmail.com' };
+
+export function Footer({ content = defaultContent }: { content?: SiteContent['footer'] }) {
   return (
     <footer className="product-footer">
       <div className="page-width">
@@ -15,9 +18,9 @@ export function Footer() {
             <Image src="/assets/icon.png" alt="" width={40} height={40} />
             <span>e-route.</span>
           </Link>
-          <p>Enerjini bul, yoluna devam et.</p>
-          <a href="mailto:eroute.dev@gmail.com">
-            eroute.dev@gmail.com <ArrowUpRight size={16} aria-hidden="true" />
+          <p>{content.tagline}</p>
+          <a href={`mailto:${content.email}`}>
+            {content.email} <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
         <div className="footer-bottom">

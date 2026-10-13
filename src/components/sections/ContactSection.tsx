@@ -19,8 +19,9 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Badge } from '@/components/ui/Badge';
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget';
+import type { SiteContent } from '@/lib/content';
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<{ content: SiteContent['contact'] }> = ({ content }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -98,16 +99,15 @@ export const ContactSection: React.FC = () => {
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-6">
               <Badge variant="brand" size="md">
-                Bir sonraki adım
+                {content.badge}
               </Badge>
 
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                Yolumuz burada kesişsin.
+                {content.title}
               </h2>
 
               <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
-                E-Route hakkında bilgi almak, erişim seçeneklerini öğrenmek veya
-                bir fikrini paylaşmak için bize yaz.
+                {content.description}
               </p>
 
               <div className="space-y-4 pt-4">
@@ -117,10 +117,10 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-white">
-                      Uygulamayı merak mı ettin?
+                      {content.accessTitle}
                     </h4>
                     <p className="text-xs text-ink-muted">
-                      Erişim talebini ekibe ilet.
+                      {content.accessText}
                     </p>
                   </div>
                 </div>
@@ -131,12 +131,12 @@ export const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-white">
-                      Bir önerin mi var?
+                      {content.feedbackTitle}
                     </h4>
                     <p className="text-xs text-ink-muted">
-                      İstasyon veya rota bildirimleriniz için:{' '}
+                      {content.feedbackText}{' '}
                       <span className="text-brand font-medium">
-                        eroute.dev@gmail.com
+                        {content.email}
                       </span>
                     </p>
                   </div>
@@ -147,10 +147,9 @@ export const ContactSection: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-white">Tercihin sende</h4>
+                    <h4 className="font-semibold text-white">{content.privacyTitle}</h4>
                     <p className="text-xs text-ink-muted">
-                      Verilerinin nasıl işlendiğini gizlilik metninden
-                      inceleyebilirsin.
+                      {content.privacyText}
                     </p>
                   </div>
                 </div>

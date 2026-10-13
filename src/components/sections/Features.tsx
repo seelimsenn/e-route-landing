@@ -5,20 +5,21 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ProductPhone } from '@/components/ui/ProductPhone';
+import type { SiteContent } from '@/lib/content';
 
-export function Features() {
+const icons = [CarFront, SlidersHorizontal, Navigation];
+export function Features({ content }: { content: SiteContent['features'] }) {
   return (
     <section id="ozellikler" className="features-section">
       <div className="page-width">
         <div className="feature-heading">
           <h2>
-            Her araç farklı.
+            {content.line1}
             <br />
-            Senin tercihin belirleyici.
+            {content.line2}
           </h2>
           <p>
-            Şarj noktalarını kendi ihtiyacına göre daralt. Yolculuğuna uyan
-            durağı kendin seç.
+            {content.description}
           </p>
         </div>
         <div className="feature-editorial">
@@ -35,36 +36,7 @@ export function Features() {
             <span className="filter-caption">İhtiyacına göre bir harita.</span>
           </div>
           <div className="feature-list">
-            <article>
-              <CarFront aria-hidden="true" />
-              <div>
-                <h3>Aracını tanıyan filtreler</h3>
-                <p>
-                  Aracını katalogdan seç veya bilgilerini kendin gir. Soket
-                  uyumuna göre istasyonları filtrele.
-                </p>
-              </div>
-            </article>
-            <article>
-              <SlidersHorizontal aria-hidden="true" />
-              <div>
-                <h3>Aradığın güç, seçtiğin şarj</h3>
-                <p>
-                  Şarj türünü ve minimum gücü belirle. İstasyon listesini
-                  tercihlerine göre daralt.
-                </p>
-              </div>
-            </article>
-            <article>
-              <Navigation aria-hidden="true" />
-              <div>
-                <h3>Yol tarifi seninle</h3>
-                <p>
-                  Uygulamada rotanı oluştur. İstersen istasyona yol tarifini
-                  telefonundaki harita uygulamasında aç.
-                </p>
-              </div>
-            </article>
+            {content.items.map((item, index) => { const Icon = icons[index]; return <article key={item.title}><Icon aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.body}</p></div></article>; })}
             <a className="text-link" href="#sss">
               Ayrıntılara göz at <ArrowUpRight size={18} aria-hidden="true" />
             </a>

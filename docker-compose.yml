@@ -19,9 +19,17 @@ services:
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY:-1x0000000000000000000000000000000AA}
       - RESEND_API_KEY=${RESEND_API_KEY:-}
       - CONTACT_RECEIVER_EMAIL=${CONTACT_RECEIVER_EMAIL:-eroute.dev@gmail.com}
+      - ADMIN_SESSION_SECRET=${ADMIN_SESSION_SECRET:-}
+      - ADMIN_INITIAL_PASSWORD=${ADMIN_INITIAL_PASSWORD:-}
+      - CONTENT_STORE_PATH=/data/site-content.json
+      - ADMIN_USERS_PATH=/data/admin-users.json
     env_file:
       - path: .env
         required: false
+    volumes:
+      - eroute_landing_data:/data
+
+volumes:
+  eroute_landing_data:
       - path: .env.local
         required: false
-

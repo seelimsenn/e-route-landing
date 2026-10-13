@@ -90,6 +90,24 @@ html {
 body {
   background: var(--mist);
 }
+.admin-shell { min-height: 100vh; padding: 48px clamp(20px, 6vw, 96px); color: #dce9e6; background: #092832; }
+.admin-login { width: min(440px, 100%); margin: 9vh auto; padding: 38px; border: 1px solid #ffffff20; border-radius: 24px; background: #113944; box-shadow: 0 28px 70px #00000035; }
+.admin-kicker { color: #8ad3b3; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.admin-login h1,.admin-header h1 { color: white; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.055em; }
+.admin-login p,.admin-header p,.admin-workspace p { color: #adc4c1; line-height: 1.6; }
+.admin-login form,.password-form { display: grid; gap: 15px; margin-top: 30px; }
+.admin-shell label { display: grid; gap: 7px; color: #dce9e6; font-size: 13px; font-weight: 700; }
+.admin-shell input,.admin-shell textarea { width: 100%; border: 1px solid #ffffff25; border-radius: 10px; background: #071e26; color: white; padding: 12px; font: inherit; }
+.admin-shell textarea { min-height: 680px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; }
+.admin-shell button,.admin-shell a { border: 0; border-radius: 999px; background: #8ad3b3; color: #092832; padding: 12px 18px; font-weight: 800; cursor: pointer; text-decoration: none; }
+.admin-header { max-width: 1320px; margin: 0 auto 38px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.admin-header > div:last-child { display: flex; gap: 12px; }
+.admin-header > div:last-child button { background: transparent; color: #dce9e6; border: 1px solid #ffffff3a; }
+.admin-workspace { max-width: 1320px; margin: auto; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, .7fr); gap: 24px; }
+.admin-workspace > div,.password-form { padding: 28px; border: 1px solid #ffffff1c; border-radius: 20px; background: #0d303a; }
+.admin-workspace h2 { color: white; font-size: 20px; font-weight: 800; }
+.admin-workspace textarea { margin: 18px 0; }.admin-message { margin-top: 16px; color: #8ad3b3 !important; }
+@media (max-width: 760px) { .admin-shell { padding: 28px 18px; }.admin-header,.admin-workspace { display: grid; }.admin-header { align-items: start; }.admin-shell textarea { min-height: 450px; } }
 button,
 a,
 summary,

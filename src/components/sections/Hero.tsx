@@ -9,8 +9,9 @@ import {
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, MapPin, Route, PlugZap } from 'lucide-react';
 import { ProductPhone } from '@/components/ui/ProductPhone';
+import type { SiteContent } from '@/lib/content';
 
-export function Hero() {
+export function Hero({ content }: { content: SiteContent['hero'] }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -35,27 +36,26 @@ export function Hero() {
       <div className="hero-grid page-width">
         <div className="hero-copy">
           <p className="hero-intro">
-            <span /> Elektrikli yolculuklar için E-Route
+            <span /> {content.intro}
           </p>
           <h1 id="hero-title">
-            Enerjini bul.
+            {content.line1}
             <br />
-            Yoluna
-            <br className="desktop-break" /> devam et.
+            {content.line2}
+            <br className="desktop-break" /> {content.line3}
           </h1>
           <p className="hero-description">
-            Yakınındaki şarj noktasından yol üstündeki bir sonraki durağa.
-            İstasyonları keşfet, seçeneklerini karşılaştır, rotanı oluştur.
+            {content.description}
           </p>
           <div className="hero-actions">
             <a href="#deneyim" className="pill-button light">
-              Yolculuğu keşfet <ArrowDown size={18} aria-hidden="true" />
+              {content.primaryCta} <ArrowDown size={18} aria-hidden="true" />
             </a>
             <a href="#iletisim" className="quiet-link">
-              Bize ulaş <ArrowUpRight size={17} aria-hidden="true" />
+              {content.secondaryCta} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <p className="hero-platforms">iOS ve Android için geliştirildi</p>
+          <p className="hero-platforms">{content.platforms}</p>
         </div>
         <div className="hero-product">
           <motion.div

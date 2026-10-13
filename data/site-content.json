@@ -1,0 +1,83 @@
+{
+  "hero": {
+    "intro": "Elektrikli yolculuklar için E-Route",
+    "line1": "Enerjini bul.",
+    "line2": "Yoluna",
+    "line3": "devam et.",
+    "description": "Yakınındaki şarj noktasından yol üstündeki bir sonraki durağa. İstasyonları keşfet, seçeneklerini karşılaştır, rotanı oluştur.",
+    "primaryCta": "Yolculuğu keşfet",
+    "secondaryCta": "Bize ulaş",
+    "platforms": "iOS ve Android için geliştirildi"
+  },
+  "journey": {
+    "title": "Bir yolculuk. Her adımda yanında.",
+    "hint": "Kaydır, keşfet",
+    "captureNote": "Gerçek uygulama ekranları. İstasyon bilgileri zamana ve konuma göre değişebilir."
+  },
+  "features": {
+    "line1": "Her araç farklı.",
+    "line2": "Senin tercihin belirleyici.",
+    "description": "Şarj noktalarını kendi ihtiyacına göre daralt. Yolculuğuna uyan durağı kendin seç.",
+    "items": [
+      {
+        "title": "Aracını tanıyan filtreler",
+        "body": "Aracını katalogdan seç veya bilgilerini kendin gir. Soket uyumuna göre istasyonları filtrele."
+      },
+      {
+        "title": "Aradığın güç, seçtiğin şarj",
+        "body": "Şarj türünü ve minimum gücü belirle. İstasyon listesini tercihlerine göre daralt."
+      },
+      {
+        "title": "Yol tarifi seninle",
+        "body": "Uygulamada rotanı oluştur. İstersen istasyona yol tarifini telefonundaki harita uygulamasında aç."
+      }
+    ]
+  },
+  "faq": {
+    "line1": "Yola çıkmadan",
+    "line2": "aklındakiler.",
+    "intro": "Ne sunduğumuzu bil. Sonra yoluna bak.",
+    "items": [
+      {
+        "title": "Hesap açmadan keşfedebilir miyim?",
+        "body": "Evet. Misafir olarak devam ederek haritayı açabilir, istasyonları arayabilir ve ayrıntılarını inceleyebilirsin."
+      },
+      {
+        "title": "Her istasyonun canlı müsaitliğini görebilir miyim?",
+        "body": "Canlı müsaitlik yalnızca veri sağlayıcısının desteklediği istasyonlarda gösterilir. Her istasyon için bu bilgi bulunmayabilir; mevcut bilgi de zamanla değişebilir."
+      },
+      {
+        "title": "Şarjı E-Route üzerinden başlatabilir miyim?",
+        "body": "E-Route, istasyon keşfi ve rota planlama uygulamasıdır. Şarj başlatma ve ödeme işlemlerini ilgili şarj operatörünün hizmeti üzerinden yaparsın."
+      },
+      {
+        "title": "Rotadaki şarj durağını nasıl seçerim?",
+        "body": "Rota üzerindeki istasyonları rota sırasına, sapmaya veya güce göre sıralayabilir ve seçtiğin istasyonu durak olarak ekleyebilirsin. Sapma ve yolculuk süreleri tahminidir."
+      },
+      {
+        "title": "Hangi harita uygulamalarına geçebilirim?",
+        "body": "iOS’ta Apple Haritalar veya Google Haritalar ile istasyona yol tarifi açabilirsin. Android’de Google Haritalar ve cihazındaki diğer uyumlu harita uygulamaları için seçenekler bulunur."
+      },
+      {
+        "title": "Uygulamaya nasıl erişebilirim?",
+        "body": "Erişim seçenekleri ve uygulamanın güncel durumu hakkında bilgi almak için aşağıdaki iletişim formundan ekibe ulaşabilirsin."
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Bir sonraki adım",
+    "title": "Yolumuz burada kesişsin.",
+    "description": "E-Route hakkında bilgi almak, erişim seçeneklerini öğrenmek veya bir fikrini paylaşmak için bize yaz.",
+    "accessTitle": "Uygulamayı merak mı ettin?",
+    "accessText": "Erişim talebini ekibe ilet.",
+    "feedbackTitle": "Bir önerin mi var?",
+    "feedbackText": "İstasyon veya rota bildirimleriniz için:",
+    "email": "eroute.dev@gmail.com",
+    "privacyTitle": "Tercihin sende",
+    "privacyText": "Verilerinin nasıl işlendiğini gizlilik metninden inceleyebilirsin."
+  },
+  "footer": {
+    "tagline": "Enerjini bul, yoluna devam et.",
+    "email": "eroute.dev@gmail.com"
+  }
+}

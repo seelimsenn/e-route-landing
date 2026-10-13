@@ -29,7 +29,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Security: run as non-root user
 RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+    adduser --system --uid 1001 nextjs && \
+    mkdir /data && chown nextjs:nodejs /data
 
 # Copy public assets and pre-rendered static files
 COPY --from=builder /app/public ./public
@@ -41,6 +42,8 @@ USER nextjs
 ARG PORT=3000
 ENV PORT=${PORT}
 ENV HOSTNAME="0.0.0.0"
+ENV CONTENT_STORE_PATH=/data/site-content.json
+ENV ADMIN_USERS_PATH=/data/admin-users.json
 
 EXPOSE ${PORT}
 

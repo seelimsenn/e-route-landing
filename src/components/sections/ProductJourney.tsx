@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { ArrowDown, MapPin, PlugZap, Route } from 'lucide-react';
+import type { SiteContent } from '@/lib/content';
 
 const steps = [
   {
@@ -44,7 +45,7 @@ const steps = [
   },
 ];
 
-export function ProductJourney() {
+export function ProductJourney({ content }: { content: SiteContent['journey'] }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -78,9 +79,9 @@ export function ProductJourney() {
     >
       <div className="journey-sticky">
         <div className="journey-heading page-width">
-          <h2 id="journey-title">Bir yolculuk. Her adımda yanında.</h2>
+          <h2 id="journey-title">{content.title}</h2>
           <span>
-            <ArrowDown size={15} aria-hidden="true" /> Kaydır, keşfet
+            <ArrowDown size={15} aria-hidden="true" /> {content.hint}
           </span>
         </div>
         <div className="journey-layout page-width">
@@ -127,9 +128,7 @@ export function ProductJourney() {
               ))}
             </div>
             <p className="capture-note">
-              Gerçek uygulama ekranları.
-              <br />
-              İstasyon bilgileri zamana ve konuma göre değişebilir.
+              {content.captureNote}
             </p>
           </div>
           <div className="journey-stage" aria-label="Uygulama ekranları">
