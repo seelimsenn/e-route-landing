@@ -27,10 +27,10 @@ services:
     env_file:
       - path: .env
         required: false
+      - path: .env.local
+        required: false
     volumes:
       - eroute_landing_data:/data
 
 volumes:
   eroute_landing_data:
-      - path: .env.local
-        required: false
