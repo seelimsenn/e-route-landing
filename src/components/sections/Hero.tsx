@@ -11,7 +11,7 @@ import { ArrowDown, ArrowUpRight, MapPin, Route, PlugZap } from 'lucide-react';
 import { ProductPhone } from '@/components/ui/ProductPhone';
 import type { SiteContent } from '@/lib/content';
 
-export function Hero({ content }: { content: SiteContent['hero'] }) {
+export function Hero({ content, media }: { content: SiteContent['hero']; media: SiteContent['media'] }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -63,7 +63,7 @@ export function Hero({ content }: { content: SiteContent['hero'] }) {
             style={reduced ? undefined : { y }}
           >
             <ProductPhone
-              src="/assets/product/station.png"
+              src={media.heroBack}
               alt="E-Route uygulamasında istasyon ayrıntıları"
               priority
             />
@@ -73,7 +73,7 @@ export function Hero({ content }: { content: SiteContent['hero'] }) {
             style={reduced ? undefined : { rotate }}
           >
             <ProductPhone
-              src="/assets/product/map.png"
+              src={media.heroFront}
               alt="E-Route iOS uygulamasında Serdivan çevresindeki şarj istasyonları"
               priority
             />

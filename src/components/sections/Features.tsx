@@ -8,7 +8,7 @@ import { ProductPhone } from '@/components/ui/ProductPhone';
 import type { SiteContent } from '@/lib/content';
 
 const icons = [CarFront, SlidersHorizontal, Navigation];
-export function Features({ content }: { content: SiteContent['features'] }) {
+export function Features({ content, media }: { content: SiteContent['features']; media: SiteContent['media'] }) {
   return (
     <section id="ozellikler" className="features-section">
       <div className="page-width">
@@ -30,7 +30,7 @@ export function Features({ content }: { content: SiteContent['features'] }) {
               <span>HPC</span>
             </div>
             <ProductPhone
-              src="/assets/product/filters.png"
+              src={media.featureFilters}
               alt="E-Route uygulamasındaki şarj türü, güç ve soket uyumu filtreleri"
             />
             <span className="filter-caption">İhtiyacına göre bir harita.</span>

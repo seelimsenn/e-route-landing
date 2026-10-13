@@ -79,5 +79,14 @@
   "footer": {
     "tagline": "Enerjini bul, yoluna devam et.",
     "email": "eroute.dev@gmail.com"
+  },
+  "media": {
+    "logo": "/assets/icon.png",
+    "heroFront": "/assets/product/map.png",
+    "heroBack": "/assets/product/station.png",
+    "journeyMap": "/assets/product/map.png",
+    "journeyStation": "/assets/product/station.png",
+    "journeyRoute": "/assets/product/route.png",
+    "featureFilters": "/assets/product/filters.png"
   }
 }

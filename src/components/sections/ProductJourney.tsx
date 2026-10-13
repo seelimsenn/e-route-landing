@@ -45,7 +45,7 @@ const steps = [
   },
 ];
 
-export function ProductJourney({ content }: { content: SiteContent['journey'] }) {
+export function ProductJourney({ content, media }: { content: SiteContent['journey']; media: SiteContent['media'] }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -116,7 +116,7 @@ export function ProductJourney({ content }: { content: SiteContent['journey'] })
                   <span className="journey-note">{step.note}</span>
                   {reduced && (
                     <Image
-                      src={`/assets/product/${step.screen}.png`}
+                      src={media[{ map: 'journeyMap', station: 'journeyStation', route: 'journeyRoute' }[step.screen] as keyof SiteContent['media']]}
                       alt={step.alt}
                       width={1080}
                       height={2424}
@@ -165,7 +165,7 @@ export function ProductJourney({ content }: { content: SiteContent['journey'] })
                     aria-hidden={active !== index}
                   >
                     <Image
-                      src={`/assets/product/${step.screen}.png`}
+                      src={media[{ map: 'journeyMap', station: 'journeyStation', route: 'journeyRoute' }[step.screen] as keyof SiteContent['media']]}
                       alt={step.alt}
                       width={1080}
                       height={2424}

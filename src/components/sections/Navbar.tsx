@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import type { SiteContent } from '@/lib/content';
 
 const links = [
   { name: 'Deneyim', href: '/#deneyim' },
@@ -11,7 +12,7 @@ const links = [
   { name: 'Merak edilenler', href: '/#sss' },
 ];
 
-export function Navbar() {
+export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['media']['logo'] }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -37,7 +38,7 @@ export function Navbar() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/assets/icon.png"
+            src={logo}
             alt=""
             width={40}
             height={40}

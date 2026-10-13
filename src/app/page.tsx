@@ -11,15 +11,15 @@ export default async function HomePage() {
   const content = await getSiteContent();
   return (
     <>
-      <Navbar />
+      <Navbar logo={content.media.logo} />
       <main id="main-content">
-        <Hero content={content.hero} />
-        <ProductJourney content={content.journey} />
-        <Features content={content.features} />
+        <Hero content={content.hero} media={content.media} />
+        <ProductJourney content={content.journey} media={content.media} />
+        <Features content={content.features} media={content.media} />
         <FAQ content={content.faq} />
         <ContactSection content={content.contact} />
       </main>
-      <Footer content={content.footer} />
+      <Footer content={content.footer} logo={content.media.logo} />
     </>
   );
 }

@@ -5,7 +5,7 @@ import type { SiteContent } from '@/lib/content';
 
 const defaultContent: SiteContent['footer'] = { tagline: 'Enerjini bul, yoluna devam et.', email: 'eroute.dev@gmail.com' };
 
-export function Footer({ content = defaultContent }: { content?: SiteContent['footer'] }) {
+export function Footer({ content = defaultContent, logo = '/assets/icon.png' }: { content?: SiteContent['footer']; logo?: string }) {
   return (
     <footer className="product-footer">
       <div className="page-width">
@@ -15,7 +15,7 @@ export function Footer({ content = defaultContent }: { content?: SiteContent['fo
             className="brand-lockup"
             aria-label="E-Route ana sayfa"
           >
-            <Image src="/assets/icon.png" alt="" width={40} height={40} />
+            <Image src={logo} alt="" width={40} height={40} />
             <span>e-route.</span>
           </Link>
           <p>{content.tagline}</p>

@@ -23,6 +23,7 @@ services:
       - ADMIN_INITIAL_PASSWORD=${ADMIN_INITIAL_PASSWORD:-}
       - CONTENT_STORE_PATH=/data/site-content.json
       - ADMIN_USERS_PATH=/data/admin-users.json
+      - MEDIA_STORE_PATH=/data/uploads
     env_file:
       - path: .env
         required: false

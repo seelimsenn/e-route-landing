@@ -44,6 +44,7 @@ ENV PORT=${PORT}
 ENV HOSTNAME="0.0.0.0"
 ENV CONTENT_STORE_PATH=/data/site-content.json
 ENV ADMIN_USERS_PATH=/data/admin-users.json
+ENV MEDIA_STORE_PATH=/data/uploads
 
 EXPOSE ${PORT}
 
