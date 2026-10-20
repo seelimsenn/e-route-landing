@@ -32,6 +32,7 @@ export function Footer({ content = defaultContent, logo = '/assets/icon.png' }: 
             <Link href="/gizlilik-sozlesmesi">Gizlilik</Link>
             <Link href="/kvkk">KVKK</Link>
             <Link href="/kullanim-kosullari">Kullanım koşulları</Link>
+            <Link href="/hesap-silme">Hesap silme</Link>
             <Link href="/destek">Destek</Link>
           </nav>
         </div>

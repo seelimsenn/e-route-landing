@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
                 E-Route Gizlilik Sözleşmesi ve Politikası
               </h1>
               <p className="text-xs text-ink-muted mt-2">
-                Son güncelleme: 15 Eylül 2026 • Versiyon: 1.1.0
+                Son güncelleme: 20 Ekim 2026 • Versiyon: 1.1.1
               </p>
             </div>
 
@@ -162,13 +162,14 @@ export default function PrivacyPolicyPage() {
                 <div className="p-4 rounded-xl bg-[#F1F4F6] border border-black/5 text-xs text-ink space-y-2">
                   <p className="font-bold text-ink text-sm">Uygulama İçi Hesap Silme:</p>
                   <p>
-                    Hesabınızı dilediğiniz an uygulama içerisindeki <strong>Profil → Ayarlar → Hesabı sil</strong> adımlarını izleyerek (güvenlik için şifrenizi girip onaylayarak) silebilirsiniz.
+                    Hesabınızı dilediğiniz an uygulama içerisindeki <strong>Profil → Hesap Ayarları → Hesabı sil</strong> adımlarını izleyerek (güvenlik için şifrenizi girip onaylayarak) silebilirsiniz.
                   </p>
                   <p className="text-ink-soft">
                     Hesap silme işlemi; hesap kaydınızı, profilinizi, kayıtlı araçlarınızı, puanlarınızı, yorumlarınızı, engellerinizi ve gönderdiğiniz şikâyetleri kalıcı olarak siler.
                   </p>
                   <p className="text-ink-soft">
-                    Misafir kullanımda oluşturulan geçici hesap ve ona bağlı engel/şikâyet kayıtları, <strong>Misafir → Giriş yap veya hesap oluştur</strong> ile misafir modundan çıkıldığında silinir. Konum verisi saklanmaz. Uygulamaya erişemiyorsanız silme talebinizi eroute.dev@gmail.com adresine iletebilirsiniz.
+                    Misafir kullanımda oluşturulan geçici hesap ve ona bağlı engel/şikâyet kayıtları, uygulamada <strong>Profil → Misafir hesabını sil</strong> ile ya da misafir modundan çıkıp giriş ekranına dönüldüğünde silinir. Konum verisi saklanmaz. Uygulamaya erişemiyorsanız silme talebinizi eroute.dev@gmail.com adresine iletebilirsiniz. Adımlar, silinen ve saklanabilen veriler için{' '}
+                    <Link href="/hesap-silme" className="text-brand underline">Hesap ve Veri Silme</Link> sayfasına bakın.
                   </p>
                 </div>
               </section>
