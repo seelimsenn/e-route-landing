@@ -5,15 +5,42 @@ const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 const recipientEmail = process.env.CONTACT_RECEIVER_EMAIL || 'eroute.dev@gmail.com';
 
-export async function sendContactEmail(data: ContactFormData): Promise<{ success: boolean; messageId?: string; error?: string }> {
-  const interestLabels: Record<string, string> = {
-    beta_access: 'Uygulamaya erişim hakkında bilgi',
-    partnership: '🤝 İstasyon Operatörü / İş Ortaklığı',
-    support: '🛠️ Teknik Destek / Geri Bildirim',
-    general: '💬 Genel İletişim',
-  };
+const interestLabels: Record<string, string> = {
+  beta_access: 'Uygulamaya erişim hakkında bilgi',
+  android_test: '🤖 Android kapalı test başvurusu',
+  partnership: '🤝 İstasyon Operatörü / İş Ortaklığı',
+  support: '🛠️ Teknik Destek / Geri Bildirim',
+  general: '💬 Genel İletişim',
+};
 
-  const subject = `[E-Route Landing] Yeni Talep: ${interestLabels[data.interestType] || 'İletişim Formu'} - ${data.fullName}`;
+// Formdan gelen her alan e-posta HTML'ine gömülmeden önce kaçırılır; yoksa ziyaretçi
+// ekibin gelen kutusuna bağlantı/HTML enjekte edebilir.
+export function escapeHtml(value: string | undefined | null): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+type EmailInput = Pick<ContactFormData, 'fullName' | 'email' | 'message' | 'interestType'> &
+  Partial<Pick<ContactFormData, 'vehicleModel' | 'city' | 'deviceModel'>>;
+
+export function buildContactEmail(data: EmailInput): { subject: string; html: string } {
+  const name = escapeHtml(data.fullName);
+  const email = escapeHtml(data.email);
+  const label = escapeHtml(interestLabels[data.interestType] || data.interestType);
+  const row = (title: string, value?: string) =>
+    value
+      ? `
+        <tr>
+          <td style="padding: 8px 0; color: #5A7183; font-size: 14px;">${title}</td>
+          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;">${escapeHtml(value)}</td>
+        </tr>`
+      : '';
+  // Konu satırı düz metin; yine de satır sonları başlık enjeksiyonuna karşı temizlenir.
+  const subject = `[E-Route Landing] Yeni Talep: ${interestLabels[data.interestType] || 'İletişim Formu'} - ${data.fullName}`.replace(/[\r\n]+/g, ' ');
 
   const htmlContent = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E1F5EC; border-radius: 12px; background-color: #FFFFFF;">
@@ -25,31 +52,24 @@ export async function sendContactEmail(data: ContactFormData): Promise<{ success
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
         <tr>
           <td style="padding: 8px 0; color: #5A7183; font-size: 14px; width: 140px;">Ad Soyad:</td>
-          <td style="padding: 8px 0; color: #0D2233; font-size: 15px; font-weight: 600;">${data.fullName}</td>
+          <td style="padding: 8px 0; color: #0D2233; font-size: 15px; font-weight: 600;">${name}</td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #5A7183; font-size: 14px;">E-Posta:</td>
-          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;"><a href="mailto:${data.email}" style="color: #2E9E73; text-decoration: none;">${data.email}</a></td>
+          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;"><a href="mailto:${email}" style="color: #2E9E73; text-decoration: none;">${email}</a></td>
         </tr>
         <tr>
           <td style="padding: 8px 0; color: #5A7183; font-size: 14px;">Talep Türü:</td>
-          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;">${interestLabels[data.interestType] || data.interestType}</td>
+          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;">${label}</td>
         </tr>
-        ${data.vehicleModel ? `
-        <tr>
-          <td style="padding: 8px 0; color: #5A7183; font-size: 14px;">Araç Modeli:</td>
-          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;">${data.vehicleModel}</td>
-        </tr>` : ''}
-        ${data.city ? `
-        <tr>
-          <td style="padding: 8px 0; color: #5A7183; font-size: 14px;">Şehir:</td>
-          <td style="padding: 8px 0; color: #0D2233; font-size: 15px;">${data.city}</td>
-        </tr>` : ''}
+        ${row('Araç Modeli:', data.vehicleModel)}
+        ${row('Telefon Modeli:', data.deviceModel)}
+        ${row('Şehir:', data.city)}
       </table>
 
       <div style="background-color: #F1F4F6; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
         <h4 style="margin: 0 0 8px 0; color: #0D2233; font-size: 14px;">Kullanıcı Mesajı:</h4>
-        <p style="margin: 0; color: #0D2233; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${data.message}</p>
+        <p style="margin: 0; color: #0D2233; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(data.message)}</p>
       </div>
 
       <div style="font-size: 12px; color: #8DA0AD; border-top: 1px solid #E7EDF1; padding-top: 12px;">
@@ -57,6 +77,12 @@ export async function sendContactEmail(data: ContactFormData): Promise<{ success
       </div>
     </div>
   `;
+
+  return { subject, html: htmlContent };
+}
+
+export async function sendContactEmail(data: ContactFormData): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  const { subject, html: htmlContent } = buildContactEmail(data);
 
   if (!resend) {
     return { success: false, error: 'E-posta servisi yapılandırılmamış.' };

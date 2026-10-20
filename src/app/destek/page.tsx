@@ -16,6 +16,11 @@ export const metadata: Metadata = {
 
 const sorular = [
   {
+    soru: 'Uygulamayı nereden indiririm?',
+    cevap:
+      'iPhone için App Store’dan ücretsiz indirebilirsin. Android sürümü Google Play’de kapalı testte; eroute.tr/android-test sayfasından teste katılabilirsin. eroute.tr/indir bağlantısı telefonuna uygun mağazayı açar.',
+  },
+  {
     soru: 'Hesabımı nasıl silerim?',
     cevap:
       'Uygulamada Profil → Hesap Ayarları → Hesabı sil adımını izle, şifreni girip onayla. Hesabın, profilin, araçların, puan/yorumların, engellerin ve şikâyetlerin kalıcı olarak silinir. Misafir kullanıyorsan Profil → Misafir hesabını sil ile ya da misafir modundan çıkıp giriş ekranına döndüğünde geçici misafir hesabın silinir. Ayrıntı: eroute.tr/hesap-silme',
@@ -102,6 +107,14 @@ export default function SupportPage() {
                   {' · '}
                   <Link href="/kullanim-kosullari" className="text-brand underline">
                     Kullanım Koşulları
+                  </Link>
+                  {' · '}
+                  <Link href="/hesap-silme" className="text-brand underline">
+                    Hesap ve Veri Silme
+                  </Link>
+                  {' · '}
+                  <Link href="/android-test" className="text-brand underline">
+                    Android kapalı test
                   </Link>
                 </p>
               </section>

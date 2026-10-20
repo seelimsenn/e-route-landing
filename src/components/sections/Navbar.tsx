@@ -9,6 +9,7 @@ import type { SiteContent } from '@/lib/content';
 const links = [
   { name: 'Deneyim', href: '/#deneyim' },
   { name: 'Özellikler', href: '/#ozellikler' },
+  { name: 'İndir', href: '/#indir' },
   { name: 'Merak edilenler', href: '/#sss' },
 ];
 

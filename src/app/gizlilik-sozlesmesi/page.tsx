@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold text-ink min-w-[140px] shrink-0">• Teknik Veriler:</span>
-                    <span>Hizmet sağlayıcılara yapılan isteklerde doğal olarak iletilen IP adresi, cihaz/uygulama bilgisi ve istek zamanı gibi sınırlı teknik bilgiler. Uygulamada reklam, analitik veya takip SDK&apos;sı yoktur.</span>
+                    <span>Hizmet sağlayıcılara yapılan isteklerde doğal olarak iletilen IP adresi, cihaz/uygulama bilgisi ve istek zamanı gibi sınırlı teknik bilgiler. Uygulamada reklam, analitik veya takip SDK&apos;sı yoktur. Haritayı çizen Google Maps SDK ise Google&apos;ın kendi hizmetini çalıştırmak ve iyileştirmek için harita etkileşimlerini (kaydırma, yakınlaştırma), kilitlenme ve tanılama verilerini ve cihaz/SDK tanımlayıcılarını Google&apos;a iletir; bu aktarım Google Gizlilik Politikası&apos;na tabidir.</span>
                   </li>
                 </ul>
               </section>
@@ -148,7 +148,7 @@ export default function PrivacyPolicyPage() {
                   </div>
                 </div>
                 <p>
-                  Bu hizmetlerin sunucuları Türkiye dışında bulunabilir; veriler yalnız hizmetin sunulması için gerekli ölçüde aktarılır. Verilerinizi paylaştığımız her üçüncü tarafın, bu politikada belirtilen ve App Store kurallarının gerektirdiği korumayla <strong>aynı veya eşdeğer düzeyde koruma</strong> sağlamasını şart koşar; yalnız bu korumayı taahhüt eden sağlayıcılarla çalışırız.
+                  Bu hizmetlerin sunucuları Türkiye dışında bulunabilir; veriler yalnız hizmetin sunulması için gerekli ölçüde aktarılır. Verilerinizi paylaştığımız her üçüncü tarafın, bu politikada belirtilen ve App Store ile Google Play kurallarının gerektirdiği korumayla <strong>aynı veya eşdeğer düzeyde koruma</strong> sağlamasını şart koşar; yalnız bu korumayı taahhüt eden sağlayıcılarla çalışırız.
                 </p>
               </section>
 
@@ -195,9 +195,27 @@ export default function PrivacyPolicyPage() {
                 </p>
               </section>
 
+              <section className="space-y-3">
+                <h2 className="text-lg sm:text-xl font-bold text-ink">
+                  7. Yaş Sınırı
+                </h2>
+                <p>
+                  E-Route 18 yaş ve üzeri kullanıcılar için tasarlanmıştır ve çocuklara yönelik değildir. 18 yaşından küçük kişilerden bilerek kişisel veri toplamayız; böyle bir verinin toplandığını fark edersek siliriz. Bu durumu eroute.dev@gmail.com adresine bildirebilirsiniz.
+                </p>
+              </section>
+
+              <section className="space-y-3">
+                <h2 className="text-lg sm:text-xl font-bold text-ink">
+                  8. Politikadaki Değişiklikler
+                </h2>
+                <p>
+                  Bu politikayı uygulamadaki veya mevzuattaki değişikliklere göre güncelleyebiliriz. Güncel metin her zaman bu sayfadadır; sayfanın üstündeki tarih son değişikliği gösterir. Önemli değişiklikleri uygulama veya bu sayfa üzerinden duyururuz.
+                </p>
+              </section>
+
               <section className="space-y-3 border-t border-black/10 pt-6">
                 <h2 className="text-lg sm:text-xl font-bold text-ink">
-                  7. İletişim
+                  9. İletişim
                 </h2>
                 <p>
                   Gizlilik, veri silme veya destek talepleriniz için resmi geliştirici iletişim kanalımız:

@@ -29,6 +29,7 @@ export function Footer({ content = defaultContent, logo = '/assets/icon.png' }: 
             <span>v1.1.0.261013150000</span>
           </p>
           <nav aria-label="Yasal bağlantılar">
+            <Link href="/indir">İndir</Link>
             <Link href="/gizlilik-sozlesmesi">Gizlilik</Link>
             <Link href="/kvkk">KVKK</Link>
             <Link href="/kullanim-kosullari">Kullanım koşulları</Link>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import './globals.css';
+import { APP_STORE_ID } from '@/lib/stores';
 
 const manrope = Manrope({
   subsets: ['latin', 'latin-ext'],
@@ -55,10 +56,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/logo-with-slogan.png',
-        width: 1200,
-        height: 1200,
-        alt: 'e-route - Enerjini Bul, Yoluna Devam Et',
+        url: '/assets/og-image.png',
+        width: 1024,
+        height: 500,
+        alt: 'E-Route — Enerjini bul, yoluna devam et.',
       },
     ],
   },
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     title: 'e-route | Enerjini Bul, Yoluna Devam Et',
     description:
       'Şarj istasyonlarını keşfet. Rotanı ve şarj duraklarını planla.',
-    images: ['/assets/logo-with-slogan.png'],
+    images: ['/assets/og-image.png'],
   },
   icons: {
     icon: [
@@ -77,6 +78,8 @@ export const metadata: Metadata = {
     apple: [{ url: '/assets/icon.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/manifest.json',
+  // iOS Safari'de sayfanın üstünde "App Store'da aç" bandı (Smart App Banner).
+  itunes: { appId: APP_STORE_ID },
 };
 
 export const viewport: Viewport = {

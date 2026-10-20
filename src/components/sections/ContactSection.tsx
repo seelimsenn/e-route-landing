@@ -40,6 +40,7 @@ export const ContactSection: React.FC<{ content: SiteContent['contact'] }> = ({ 
       email: '',
       vehicleModel: '',
       city: '',
+      deviceModel: '',
       message: '',
       interestType: 'beta_access',
       kvkkConsent: false,
@@ -233,6 +234,9 @@ export const ContactSection: React.FC<{ content: SiteContent['contact'] }> = ({ 
                       >
                         <option value="beta_access">
                           Uygulamaya erişim hakkında bilgi
+                        </option>
+                        <option value="android_test">
+                          Android kapalı teste katılmak
                         </option>
                         <option value="partnership">
                           Şarj ağı operatörü / İş ortaklığı
