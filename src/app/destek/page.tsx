@@ -18,7 +18,7 @@ const sorular = [
   {
     soru: 'Hesabımı nasıl silerim?',
     cevap:
-      'Uygulamada Profil → Ayarlar → Hesabı sil adımını izle, şifreni girip onayla. Hesabın, profilin, araçların, puan/yorumların, engellerin ve şikâyetlerin kalıcı olarak silinir. Misafir kullanıyorsan Misafir sekmesinden "Giriş yap veya hesap oluştur" seçtiğinde geçici misafir hesabın silinir.',
+      'Uygulamada Profil → Hesap Ayarları → Hesabı sil adımını izle, şifreni girip onayla. Hesabın, profilin, araçların, puan/yorumların, engellerin ve şikâyetlerin kalıcı olarak silinir. Misafir kullanıyorsan Profil → Misafir hesabını sil ile ya da misafir modundan çıkıp giriş ekranına döndüğünde geçici misafir hesabın silinir. Ayrıntı: eroute.tr/hesap-silme',
   },
   {
     soru: 'Şifremi unuttum.',

@@ -159,10 +159,10 @@ export default function KvkkPage() {
                   5. Verilerin Saklanması ve Silinmesi (Hesap Silme)
                 </h2>
                 <p>
-                  Hesap ve araç verileriniz, üyeliğiniz devam ettiği sürece güvenli bulut ortamında saklanır. Kullanıcılar diledikleri an uygulama içindeki <strong>Profil → Ayarlar → Hesabı Sil</strong> adımlarını takip ederek tüm kişisel verilerinin kalıcı olarak silinmesini talep edebilirler. Hesap silme işlemi gerçekleştikten sonra kullanıcıya ait hesap kaydı, profil, araçlar, puanlar, yorumlar, engeller ve gönderilen şikâyetler sistemden geri döndürülemez biçimde kaldırılır.
+                  Hesap ve araç verileriniz, üyeliğiniz devam ettiği sürece güvenli bulut ortamında saklanır. Kullanıcılar diledikleri an uygulama içindeki <strong>Profil → Hesap Ayarları → Hesabı sil</strong> adımlarını takip ederek tüm kişisel verilerinin kalıcı olarak silinmesini talep edebilirler. Hesap silme işlemi gerçekleştikten sonra kullanıcıya ait hesap kaydı, profil, araçlar, puanlar, yorumlar, engeller ve gönderilen şikâyetler sistemden geri döndürülemez biçimde kaldırılır.
                 </p>
                 <p>
-                  Misafir kullanımda oluşturulan geçici anonim hesap ve ona bağlı engel/şikâyet kayıtları, misafir modundan çıkıp giriş ekranına dönüldüğünde (uygulamada <strong>Misafir → Giriş yap veya hesap oluştur</strong>) silinir. Konum verisi saklanmaz. Açık rızaya dayanan konum iznini dilediğiniz an cihazınızın Ayarlar bölümünden geri alabilirsiniz.
+                  Misafir kullanımda oluşturulan geçici anonim hesap ve ona bağlı engel/şikâyet kayıtları, uygulamada <strong>Profil → Misafir hesabını sil</strong> ile ya da misafir modundan çıkıp giriş ekranına dönüldüğünde silinir. Konum verisi saklanmaz. Açık rızaya dayanan konum iznini dilediğiniz an cihazınızın Ayarlar bölümünden geri alabilirsiniz.
                 </p>
               </section>
 

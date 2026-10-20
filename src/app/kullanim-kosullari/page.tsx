@@ -111,7 +111,7 @@ export default function TermsPage() {
                     ve şifrenin gizliliğinden sen sorumlusun.
                   </li>
                   <li>
-                    Hesabını istediğin an uygulamada <strong>Profil → Ayarlar → Hesabı sil</strong>{' '}
+                    Hesabını istediğin an uygulamada <strong>Profil → Hesap Ayarları → Hesabı sil</strong>{' '}
                     adımlarıyla kalıcı olarak silebilirsin.
                   </li>
                 </ul>
