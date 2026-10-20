@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.eroutes.app",
+      "sha256_cert_fingerprints": [
+        "AA:DF:3C:CB:AA:B1:15:F4:6D:80:25:55:7B:B9:C0:96:EE:13:9A:1C:AD:50:3F:81:DC:BC:3E:8D:FC:32:F9:53"
+      ]
+    }
+  }
+]

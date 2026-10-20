@@ -42,7 +42,7 @@ export default function KvkkPage() {
                 Kişisel Verilerin Korunması ve İşlenmesi Aydınlatma Metni
               </h1>
               <p className="text-xs text-ink-muted mt-2">
-                Son Güncelleme: 15 Eylül 2026 • Versiyon: 1.1.0
+                Son Güncelleme: 20 Ekim 2026 • Versiyon: 1.1.1
               </p>
             </div>
 
@@ -88,7 +88,7 @@ export default function KvkkPage() {
                     <strong>Teknik Veriler:</strong> Hizmet sağlayıcılara yapılan isteklerde doğal olarak iletilen IP adresi, cihaz/işletim sistemi bilgisi ve istek zamanı. Uygulamada reklam, analitik veya takip aracı bulunmaz.
                   </li>
                   <li>
-                    <strong>İnternet Sitesi İletişim Formu:</strong> eroute.tr üzerindeki formu doldurursanız ad, e-posta, şehir, araç modeli ve mesajınız; bot koruması için Cloudflare Turnstile tarafından işlenen sınırlı teknik veriler.
+                    <strong>İnternet Sitesi İletişim Formu:</strong> eroute.tr üzerindeki iletişim veya Android test başvuru formunu doldurursanız ad, e-posta, şehir, araç modeli, telefon modeli ve mesajınız; bot koruması için Cloudflare Turnstile tarafından işlenen sınırlı teknik veriler.
                   </li>
                 </ul>
               </section>
@@ -137,7 +137,7 @@ export default function KvkkPage() {
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li><strong>Google Firebase (Google LLC):</strong> Kimlik doğrulama, kullanıcı profili ve veri tabanı barındırma.</li>
-                  <li><strong>Google Maps Platform (Google LLC):</strong> Harita gösterimi.</li>
+                  <li><strong>Google Maps Platform (Google LLC):</strong> Harita gösterimi; Google Maps SDK harita etkileşimlerini, kilitlenme/tanılama verilerini ve cihaz tanımlayıcılarını Google&apos;a iletir.</li>
                   <li><strong>TomTom:</strong> Yer/istasyon araması ve istasyon müsaitlik bilgisi (arama metni ve harita bölgesi iletilir).</li>
                   <li><strong>Open Charge Map:</strong> Yedek istasyon verisi.</li>
                   <li><strong>OSRM rota sunucusu:</strong> Rota hesaplaması için başlangıç, varış ve ara nokta koordinatları.</li>
@@ -163,6 +163,10 @@ export default function KvkkPage() {
                 </p>
                 <p>
                   Misafir kullanımda oluşturulan geçici anonim hesap ve ona bağlı engel/şikâyet kayıtları, uygulamada <strong>Profil → Misafir hesabını sil</strong> ile ya da misafir modundan çıkıp giriş ekranına dönüldüğünde silinir. Konum verisi saklanmaz. Açık rızaya dayanan konum iznini dilediğiniz an cihazınızın Ayarlar bölümünden geri alabilirsiniz.
+                </p>
+                <p>
+                  Silme adımları, silinen ve saklanabilen veriler ile e-postayla silme talebi için{' '}
+                  <Link href="/hesap-silme" className="text-brand underline">Hesap ve Veri Silme</Link> sayfasına bakın.
                 </p>
               </section>
 

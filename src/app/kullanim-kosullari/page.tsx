@@ -40,7 +40,7 @@ export default function TermsPage() {
                 Kullanım Koşulları ve Topluluk Kuralları
               </h1>
               <p className="text-xs text-ink-muted mt-2">
-                Son güncelleme: 15 Eylül 2026 • Versiyon: 1.0.0
+                Son güncelleme: 20 Ekim 2026 • Versiyon: 1.1.0
               </p>
             </div>
 
@@ -102,6 +102,10 @@ export default function TermsPage() {
                 <h2 className="text-lg sm:text-xl font-bold text-ink">4. Hesap ve Misafir Kullanım</h2>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
+                    E-Route&apos;u kullanmak için 18 yaşını doldurmuş olmalısın; uygulama çocuklara yönelik
+                    değildir.
+                  </li>
+                  <li>
                     Harita, istasyon listesi ve rota özellikleri hesapsız (misafir) kullanılabilir.
                     Misafir kullanımda geçici, anonim bir hesap oluşturulur; misafir modundan
                     çıkarken bu hesap ve ona bağlı engel/şikâyet kayıtları silinir.
@@ -112,7 +116,11 @@ export default function TermsPage() {
                   </li>
                   <li>
                     Hesabını istediğin an uygulamada <strong>Profil → Hesap Ayarları → Hesabı sil</strong>{' '}
-                    adımlarıyla kalıcı olarak silebilirsin.
+                    adımlarıyla kalıcı olarak silebilirsin. Ayrıntılar ve e-postayla silme talebi:{' '}
+                    <Link href="/hesap-silme" className="text-brand underline">
+                      Hesap ve Veri Silme
+                    </Link>
+                    .
                   </li>
                 </ul>
               </section>
@@ -205,7 +213,7 @@ export default function TermsPage() {
               </section>
 
               <section className="space-y-3">
-                <h2 className="text-lg sm:text-xl font-bold text-ink">8. App Store</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-ink">8. App Store ve Google Play</h2>
                 <p>
                   Uygulamayı Apple App Store&apos;dan indirdiysen Apple&apos;ın{' '}
                   <a
@@ -219,6 +227,18 @@ export default function TermsPage() {
                   de geçerlidir. Bu koşullar yalnızca seninle E-Route arasındadır; Apple bu
                   koşulların tarafı değildir ve uygulamaya ilişkin destek veya bakımdan sorumlu
                   değildir.
+                </p>
+                <p>
+                  Uygulamayı Google Play&apos;den indirdiysen{' '}
+                  <a
+                    href="https://play.google.com/about/play-terms/"
+                    className="text-brand underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Google Play Hizmet Şartları
+                  </a>{' '}
+                  da geçerlidir; Google bu koşulların tarafı değildir.
                 </p>
               </section>
 

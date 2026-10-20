@@ -9,9 +9,10 @@ import {
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, MapPin, Route, PlugZap } from 'lucide-react';
 import { ProductPhone } from '@/components/ui/ProductPhone';
+import { StoreButtons } from '@/components/ui/StoreButtons';
 import type { SiteContent } from '@/lib/content';
 
-export function Hero({ content, media }: { content: SiteContent['hero']; media: SiteContent['media'] }) {
+export function Hero({ content, media, stores }: { content: SiteContent['hero']; media: SiteContent['media']; stores: SiteContent['stores'] }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -54,6 +55,9 @@ export function Hero({ content, media }: { content: SiteContent['hero']; media: 
             <a href="#iletisim" className="quiet-link">
               {content.secondaryCta} <ArrowUpRight size={17} aria-hidden="true" />
             </a>
+          </div>
+          <div className="hero-stores">
+            <StoreButtons stores={stores} tone="light" />
           </div>
           <p className="hero-platforms">{content.platforms}</p>
         </div>
