@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 const types: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
 const uploadPath = () => process.env.MEDIA_STORE_PATH || path.join(process.cwd(), 'data', 'uploads');
 export async function POST(request: Request) {
-  if (!readSession(cookies().get('eroute_admin')?.value)) return NextResponse.json({ error: 'Oturum gerekli.' }, { status: 401 });
+  if (!readSession((await cookies()).get('eroute_admin')?.value)) return NextResponse.json({ error: 'Oturum gerekli.' }, { status: 401 });
   const form = await request.formData(); const file = form.get('file');
   if (!(file instanceof File) || !types[file.type]) return NextResponse.json({ error: 'PNG, JPG, WebP veya GIF seçin.' }, { status: 400 });
   if (file.size > 8 * 1024 * 1024) return NextResponse.json({ error: 'Görsel 8 MB’den küçük olmalı.' }, { status: 400 });
