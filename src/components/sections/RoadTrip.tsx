@@ -64,9 +64,8 @@ const P = [0, 0.1, 0.3, 0.4, 0.6, 0.7, 0.92, 1];
 const W = [0, 0, 1, 1, 2, 2, 3, 3];
 
 // Her adımın tabelası bir durakta durur: 0 İstanbul, 1 Sapanca, 2 Düzce; 3 Ankara'ya varış.
-// Görünmeyen katmandaki bağlantılar klavyeyle de seçilemesin (React 18 `inert`i tanımaz, nitelik olarak verilir).
-const hiddenProps = (hidden: boolean) =>
-  (hidden ? { 'aria-hidden': true, inert: '' } : {}) as { 'aria-hidden'?: boolean };
+// Görünmeyen katmandaki bağlantılar ekran okuyucudan ve klavyeden de gizlensin.
+const hiddenProps = (hidden: boolean) => ({ 'aria-hidden': hidden || undefined, inert: hidden || undefined });
 
 // Kaydırma oranından aracın gittiği yol (0–3 durak); `world` ile aynı eğri, ama bayat değer okumaz.
 function worldAt(p: number) {
