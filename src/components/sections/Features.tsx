@@ -1,46 +1,45 @@
-import {
-  CarFront,
-  SlidersHorizontal,
-  Navigation,
-  ArrowUpRight,
-} from 'lucide-react';
-import { ProductPhone } from '@/components/ui/ProductPhone';
+import { ArrowUpRight } from 'lucide-react';
+import { IPhone } from '@/components/ui/IPhone';
 import type { SiteContent } from '@/lib/content';
 
-const icons = [CarFront, SlidersHorizontal, Navigation];
+// Gece panosu: solda özellikler düz satırlar, sağda büyük LED şarj türleri ve uygulamanın gerçek
+// filtre ekranı iPhone kasası içinde.
 export function Features({ content, media }: { content: SiteContent['features']; media: SiteContent['media'] }) {
   return (
-    <section id="ozellikler" className="features-section">
-      <div className="page-width">
-        <div className="feature-heading">
-          <h2>
-            {content.line1}
-            <br />
-            {content.line2}
-          </h2>
-          <p>
-            {content.description}
-          </p>
+    <section id="ozellikler" className="t-section t-features" aria-labelledby="features-title">
+      <div className="t-wrap t-features-grid">
+        <div>
+          <div className="t-features-head">
+            <h2 id="features-title" className="t-display t-h2">
+              {content.line1}
+              <br />
+              {content.line2}
+            </h2>
+            <p className="t-lead">{content.description}</p>
+          </div>
+          <div className="t-rows">
+            {content.items.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <a className="t-more" href="#sss">
+            Ayrıntılara göz at <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
-        <div className="feature-editorial">
-          <div className="filter-visual">
-            <div className="charge-types" aria-label="Şarj türleri">
-              <span>AC</span>
-              <span>DC</span>
-              <span>HPC</span>
-            </div>
-            <ProductPhone
-              src={media.featureFilters}
-              alt="E-Route uygulamasındaki şarj türü, güç ve soket uyumu filtreleri"
-            />
-            <span className="filter-caption">İhtiyacına göre bir harita.</span>
+        <div className="t-board">
+          <div className="t-types" aria-label="Şarj türleri: AC, DC, HPC">
+            <span className="t-dots t-glow">AC</span>
+            <span className="t-dots t-glow">DC</span>
+            <span className="t-dots t-glow">HPC</span>
           </div>
-          <div className="feature-list">
-            {content.items.map((item, index) => { const Icon = icons[index]; return <article key={item.title}><Icon aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.body}</p></div></article>; })}
-            <a className="text-link" href="#sss">
-              Ayrıntılara göz at <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          </div>
+          <IPhone
+            src={media.featureFilters}
+            alt="E-Route uygulamasındaki şarj türü, güç ve soket uyumu filtreleri"
+            sizes="(max-width: 960px) 72vw, 300px"
+          />
         </div>
       </div>
     </section>

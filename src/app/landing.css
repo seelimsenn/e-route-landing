@@ -1,0 +1,1297 @@
+/*
+ * E-Route — "yol yolculuğu" görsel dünyası.
+ * Sayfa İstanbul'dan Ankara'ya bir şarj yolculuğu: düz, seyahat afişi tadında çizilmiş manzara (Neon),
+ * otoyol tabelası yeşili, kanopi sarısı, gece paneli göstergeler. Yazı: Overpass (Highway Gothic
+ * tabela yazısından türeyen aile) ve LED rakamlarda Overpass Mono. Tek imza hareket: kaydırınca
+ * ilerleyen yolculuk; geri kalan her şey sakin.
+ */
+:root {
+  --t-green: #105b3a; /* otoyol tabelası / kanopi yeşili */
+  --t-yellow: #f2c337; /* kanopi şeridi, ana düğme, araç */
+  --t-ink: #0b2818; /* gece mürekkebi: metin, koyu düğme */
+  --t-panel: #102419; /* gösterge paneli */
+  --t-led: #3ee08a;
+  --t-sky: #eff0ea; /* çizimin gökyüzü tonu */
+  --t-concrete: #f0f1eb;
+  --t-verge: #aac6b0; /* yol kenarı çimi (çizimdeki zemin) */
+  --t-asphalt: #2c3832;
+  --t-ink-2: #34463b; /* açık zeminde ikincil metin */
+  --t-on-green: #ffffff;
+  --t-on-green-2: #cfe3d6;
+  --t-line: rgba(11, 40, 24, 0.16);
+  --t-display: var(--font-display), 'Overpass', system-ui, sans-serif;
+  --t-body: var(--font-display), 'Overpass', system-ui, sans-serif;
+  --t-mono: var(--font-cond), 'Overpass Mono', ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--t-yellow);
+  color: var(--t-ink);
+}
+
+.t-wrap {
+  width: min(1210px, 100% - 2 * clamp(20px, 5vw, 67px));
+  margin-inline: auto;
+}
+
+.t-main {
+  background: var(--t-concrete);
+  color: var(--t-ink);
+  font-family: var(--t-body);
+}
+
+/* Tabela başlığı: büyük harf değil, cümle düzeni; Overpass Black, sıkı satır */
+.t-display,
+.t-h2 {
+  font-family: var(--t-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+}
+.t-h2 {
+  font-size: clamp(44px, 5.4vw, 84px);
+}
+.t-lead {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--t-ink-2);
+  max-width: 52ch;
+}
+.t-section {
+  padding: clamp(80px, 11vw, 136px) 0;
+}
+
+/* LED nokta matris: yeşil yazının üstüne nokta ızgarası maskesi */
+.t-dots {
+  color: var(--t-led);
+  -webkit-mask-image: radial-gradient(circle, #000 0.95px, transparent 1.3px);
+  mask-image: radial-gradient(circle, #000 0.95px, transparent 1.3px);
+  -webkit-mask-size: 2.5px 2.5px;
+  mask-size: 2.5px 2.5px;
+}
+.t-glow {
+  filter: drop-shadow(0 0 4px rgba(62, 224, 138, 0.5));
+}
+
+/* ---------- Düğmeler ---------- */
+.t-btn {
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 8px;
+  font-family: var(--t-body);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.18s ease-out, transform 0.18s ease-out;
+}
+.t-btn:active {
+  transform: translateY(1px);
+}
+.t-btn--yellow {
+  background: var(--t-yellow);
+  color: var(--t-ink);
+}
+.t-btn--yellow:hover {
+  background: #ffd352;
+}
+
+:focus-visible {
+  outline: 3px solid var(--t-ink);
+  outline-offset: 3px;
+}
+.t-canopy :focus-visible,
+.t-drawer :focus-visible,
+.t-features :focus-visible,
+.t-footer :focus-visible,
+.trip-dash :focus-visible,
+.contact-section :focus-visible {
+  outline-color: var(--t-yellow);
+}
+
+/* ---------- Kanopi (üst menü) ---------- */
+.t-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  font-family: var(--t-body);
+}
+.t-canopy {
+  background: var(--t-green);
+  color: var(--t-on-green);
+  border-bottom: 10px solid var(--t-yellow);
+}
+.t-canopy-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.t-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  white-space: nowrap;
+}
+.t-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.t-links {
+  display: flex;
+  gap: clamp(20px, 3vw, 44px);
+}
+.t-links a {
+  padding: 8px 2px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
+.t-links a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--t-yellow);
+}
+.t-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.t-menu {
+  display: none;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.t-drawer {
+  background: var(--t-green);
+  border-bottom: 10px solid var(--t-yellow);
+  padding: 4px 0 20px;
+}
+.t-drawer nav {
+  display: grid;
+}
+.t-drawer a:not(.t-btn) {
+  padding: 14px 0 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #fff;
+}
+.t-drawer .t-btn {
+  margin-top: 14px;
+  min-height: 56px;
+  width: 100%;
+}
+.t-skip {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--t-yellow);
+  color: var(--t-ink);
+  font-weight: 700;
+}
+.t-skip:focus {
+  top: 12px;
+}
+
+/* ---------- Yolculuk sahnesi ---------- */
+.trip {
+  --car-c: min(58vw, calc(100vw - 56svh - 72px)); /* aracın ekrandaki merkezi */
+  --bb-h: 44svh; /* yol kenarı tabelasındaki ekran yüksekliği */
+  --bb-dx: calc(32svh + 28px); /* tabela istasyonun sağında */
+  --bb-post: 3svh;
+  --sign-dx: 18svh;
+  --car-w: min(25vw, 390px);
+  --dash: 76px; /* alttaki gösterge paneli */
+  --road: 14svh;
+  --verge: 1.6svh;
+  --ground: calc(var(--dash) + var(--road) + var(--verge));
+  --edge: max(5vw, (100vw - 1210px) / 2);
+  position: relative;
+  height: 560vh;
+  background: var(--t-sky);
+  color: var(--t-ink);
+  font-family: var(--t-body);
+}
+.trip-anchor {
+  position: absolute;
+  top: 48vh;
+}
+.trip-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.trip-sky {
+  position: absolute;
+  inset: 0;
+  background: var(--t-sky);
+}
+.trip-land {
+  position: absolute;
+  left: 0;
+  bottom: var(--ground);
+  height: 27svh;
+  will-change: transform;
+}
+/* Çizim kırpılmaz: doğal oranında (7.6:1) durur, üstü gökyüzüne yumuşakça karışır */
+.trip-land img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%);
+}
+/* orta katman: yol kenarı servileri, kavaklar ve çalılar (manzaradan hızlı akar) */
+.trip-trees {
+  position: absolute;
+  left: 0;
+  bottom: var(--ground);
+  width: 320vw;
+  height: 13svh;
+  /* Neon ile çizilmiş yol kenarı ağaç şeridi, yatayda tekrarlanır */
+  background: url("/assets/journey/trees.png") repeat-x left bottom / auto 100%;
+  will-change: transform;
+}
+.trip-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--dash);
+  height: calc(var(--road) + var(--verge));
+  background:
+    linear-gradient(var(--t-verge), var(--t-verge)) top / 100% var(--verge) no-repeat,
+    linear-gradient(rgba(240, 241, 235, 0.55), rgba(240, 241, 235, 0.55)) left calc(100% - 9px) / 100% 3px no-repeat,
+    var(--t-asphalt);
+}
+.trip-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--verge) + var(--road) * 0.46);
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--t-concrete) 0 5vw, transparent 5vw 11vw);
+}
+.trip-near {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.trip-station {
+  position: absolute;
+  bottom: calc(var(--dash) + var(--road) - 0.6svh);
+  height: 28svh;
+  width: auto;
+  max-width: none;
+  transform: translateX(-40%);
+  pointer-events: none; /* kanopinin ortası aracın üstüne gelir */
+}
+/* Yol kenarı tabelası: otoyol levhası çerçevesinde uygulamanın gerçek ekranı */
+.trip-board {
+  position: absolute;
+  bottom: calc(var(--ground) - 4px);
+  margin: 0;
+  width: max-content; /* durağın konumu kabın dışında kalsa da tabela kendi genişliğini korur */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.trip-board .iphone {
+  --iphone-w: calc(var(--bb-h) * 0.48);
+}
+.trip-board figcaption {
+  margin-top: 6px;
+  padding: 5px 12px 3px;
+  border-radius: 6px;
+  background: var(--t-green);
+  box-shadow: inset 0 0 0 2px #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+.trip-board::after {
+  content: '';
+  width: 56%;
+  height: var(--bb-post);
+  background: linear-gradient(90deg, #8b968f 0 9px, transparent 9px calc(100% - 9px), #8b968f calc(100% - 9px));
+}
+
+/* Varış tabelası: otoyol yön levhası (yeşil zemin, beyaz yazı ve çerçeve) */
+.trip-sign {
+  position: absolute;
+  bottom: calc(var(--dash) + var(--road) + var(--verge) - 2px);
+  height: 28svh;
+  width: 14px;
+  background: #8b968f;
+}
+.trip-sign span {
+  position: absolute;
+  bottom: 62%;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.35em 0.7em 0.2em;
+  border-radius: 8px;
+  background: var(--t-green);
+  box-shadow: inset 0 0 0 4px var(--t-green), inset 0 0 0 7px #fff;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+.trip-car-wrap {
+  position: absolute;
+  left: calc(var(--car-c) - var(--car-w) / 2);
+  bottom: calc(var(--dash) + var(--road) * 0.12);
+  width: var(--car-w);
+  z-index: 2;
+}
+.trip-car {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trip-car-wrap.is-moving .trip-car {
+  animation: trip-bob 0.42s ease-in-out infinite alternate;
+}
+@keyframes trip-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+.trip-charge {
+  position: absolute;
+  left: 24%;
+  top: -22%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--t-yellow);
+  color: var(--t-ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+.trip-charge.is-on {
+  opacity: 1;
+  transform: scale(1);
+  animation: trip-pulse 1.1s ease-in-out infinite;
+}
+@keyframes trip-pulse {
+  50% {
+    box-shadow: 0 0 0 10px rgba(242, 195, 55, 0.28);
+  }
+}
+
+/* Metin katmanı */
+.trip-copy,
+.trip-steps {
+  position: absolute;
+  left: var(--edge);
+  top: calc(86px + 3svh);
+  width: min(760px, 58vw);
+  z-index: 3;
+}
+.trip-h1 {
+  font-size: clamp(44px, 5.2vw, 78px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+.trip-lead {
+  margin-top: 16px;
+  max-width: 32em;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+}
+.trip-actions,
+.trip-arrive .store-buttons {
+  margin-top: 22px;
+}
+.trip-more {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  font-size: 15.5px;
+}
+.trip-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--t-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.trip-more span {
+  color: var(--t-ink-2);
+}
+.trip-step,
+.trip-arrive {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: 520px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  pointer-events: none;
+}
+.trip-step.is-active,
+.trip-arrive.is-active {
+  opacity: 1;
+  transform: none;
+}
+.trip-step h3,
+.trip-arrive h2 {
+  text-wrap: balance;
+  font-size: clamp(40px, 4.8vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+.trip-arrive {
+  max-width: 640px;
+}
+.trip-arrive.is-active {
+  pointer-events: auto;
+}
+.trip-arrive p {
+  margin-top: 14px;
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--t-ink-2);
+}
+.trip-step p {
+  margin-top: 16px;
+  max-width: 34em;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--t-ink-2);
+}
+.trip-note {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 12px 4px;
+  border-radius: 4px;
+  background: var(--t-ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trip-capture {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--t-ink-2);
+}
+
+/* Gösterge paneli: km, kendini dolduran rota çizgisi ve sonraki durak */
+.trip-dash {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--dash);
+  background: var(--t-panel);
+  color: #e8efe9;
+  border-top: 4px solid var(--t-yellow);
+  z-index: 4;
+}
+.trip-dash-inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 40px;
+}
+.trip-dash-km {
+  font-family: var(--t-mono);
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.trip-route {
+  position: relative;
+  height: 44px;
+}
+.trip-route-line {
+  position: absolute;
+  inset: 12px 0 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.trip-route-line i {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--t-yellow);
+  transform-origin: left center;
+}
+.trip-route-stop {
+  position: absolute;
+  top: 6px;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cfe3d6;
+  white-space: nowrap;
+}
+.trip-route-stop:first-of-type {
+  translate: 0 0;
+  justify-items: start;
+}
+.trip-route-stop:last-of-type {
+  translate: -100% 0;
+  justify-items: end;
+}
+.trip-route-stop b {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--t-panel);
+  border: 3px solid var(--t-yellow);
+}
+.trip-dash-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  font-size: 15px;
+}
+.trip-dash-next > span {
+  color: #b9cfc2;
+}
+.trip-dash-next strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+.trip-dash-next em {
+  font-family: var(--t-mono);
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 600;
+}
+.trip-dash-next em span {
+  margin-left: 6px;
+}
+.trip-dash-next small {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: #9bb5a7;
+}
+.trip-hint {
+  display: inline-flex;
+  text-decoration: underline;
+  text-decoration-color: var(--t-yellow);
+  text-underline-offset: 4px;
+  align-items: center;
+  gap: 6px;
+  color: #e8efe9 !important;
+  font-weight: 700;
+}
+
+/* Telefon çerçevesi */
+/* iPhone kasası: titanyum kenar, siyah çerçeve, Dynamic Island, yan tuşlar.
+   Bütün ölçüler --iphone-w'den türer; kasa her boyda aynı oranda kalır. */
+.iphone {
+  --iphone-w: 280px;
+  position: relative;
+  width: var(--iphone-w);
+  padding: calc(var(--iphone-w) * 0.036);
+  border-radius: calc(var(--iphone-w) * 0.175);
+  background: #050605;
+  box-shadow:
+    0 0 0 calc(var(--iphone-w) * 0.006) #3a3d3b,
+    0 0 0 calc(var(--iphone-w) * 0.016) #a9aca6,
+    0 0 0 calc(var(--iphone-w) * 0.02) #6f736e,
+    0 calc(var(--iphone-w) * 0.1) calc(var(--iphone-w) * 0.16) calc(var(--iphone-w) * -0.06) rgba(11, 40, 24, 0.45);
+  flex: none;
+}
+.iphone-screen {
+  position: relative;
+  aspect-ratio: 1206 / 2622;
+  border-radius: calc(var(--iphone-w) * 0.14);
+  overflow: hidden;
+  background: #f4f1eb;
+}
+.iphone-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.iphone-island {
+  position: absolute;
+  top: calc(var(--iphone-w) * 0.03);
+  left: 50%;
+  width: 31%;
+  height: calc(var(--iphone-w) * 0.088);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+.iphone-btn {
+  position: absolute;
+  width: calc(var(--iphone-w) * 0.018);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6f736e, #b4b7b1);
+}
+.iphone-btn--action,
+.iphone-btn--up,
+.iphone-btn--down {
+  left: calc(var(--iphone-w) * -0.036);
+}
+.iphone-btn--action {
+  top: 17%;
+  height: 5%;
+}
+.iphone-btn--up {
+  top: 25%;
+  height: 9%;
+}
+.iphone-btn--down {
+  top: 36%;
+  height: 9%;
+}
+.iphone-btn--power {
+  right: calc(var(--iphone-w) * -0.036);
+  top: 29%;
+  height: 14%;
+  background: linear-gradient(270deg, #6f736e, #b4b7b1);
+}
+
+/* Azaltılmış hareket: sabit sahne ve adım listesi */
+.trip--still {
+  height: auto;
+}
+.trip--still .trip-stage {
+  position: relative;
+  height: max(100svh, 720px);
+}
+.trip-list {
+  padding: clamp(72px, 10vw, 120px) 0;
+  background: var(--t-concrete);
+}
+.trip-list .iphone {
+  --iphone-w: 210px;
+}
+.trip-list article {
+  margin-top: 40px;
+  padding-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 24px 48px;
+  align-items: center;
+  border-top: 2px solid var(--t-ink);
+}
+.trip-list h3 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.trip-list p {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--t-ink-2);
+}
+.trip-list img {
+  width: 100%;
+  height: auto;
+  border-radius: 26px;
+  border: 6px solid #0b1712;
+}
+.trip-list .trip-capture {
+  margin-top: 32px;
+  max-width: none;
+  text-align: left;
+}
+
+/* ---------- Özellikler: gece panosu (filtre tabelası) ---------- */
+.t-features {
+  background: var(--t-panel);
+  color: #eef3ef;
+}
+.t-features .t-lead {
+  color: #b9cfc2;
+}
+.t-features-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(48px, 7vw, 110px);
+  align-items: center;
+}
+.t-features-head .t-lead {
+  margin-top: 22px;
+}
+.t-rows {
+  margin-top: clamp(36px, 5vw, 56px);
+  display: grid;
+  gap: 28px;
+}
+.t-rows h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: #fff;
+}
+.t-rows p {
+  margin-top: 6px;
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: #b9cfc2;
+  max-width: 48ch;
+}
+.t-more {
+  margin-top: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--t-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+/* Filtre panosu: büyük LED şarj türleri ve uygulamanın gerçek filtre ekranı, çerçevesiz */
+.t-board {
+  justify-self: center;
+  width: min(100%, 420px);
+  display: grid;
+  gap: 18px;
+}
+.t-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.t-types span {
+  padding: 14px 0 10px;
+  border-radius: 6px;
+  background: #0a1a12;
+  box-shadow: inset 0 0 0 1px rgba(62, 224, 138, 0.18);
+  font-family: var(--t-mono);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 600;
+  text-align: center;
+}
+.t-board .iphone {
+  --iphone-w: min(300px, 72vw);
+  justify-self: center;
+  margin-top: 14px;
+}
+
+/* ---------- İndirme: kanopi sarısı afiş ---------- */
+.download-section {
+  background: var(--t-yellow);
+  color: var(--t-ink);
+}
+.download-card {
+  padding: clamp(72px, 10vw, 128px) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px clamp(40px, 6vw, 96px);
+  align-items: end;
+}
+.download-card h2 {
+  font-size: clamp(56px, 8.4vw, 132px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.download-copy {
+  margin-top: 24px;
+  max-width: 44ch;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.download-note {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.download-card .store-buttons {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Mağaza düğmeleri (ana sayfa ve diğer sayfalar) */
+.store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.store-button {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: var(--t-body);
+  font-size: 18px;
+  font-weight: 700;
+  transition: background-color 0.18s ease-out, transform 0.18s ease-out;
+}
+.store-button span {
+  display: grid;
+  line-height: 1.15;
+  text-align: left;
+  flex: 1;
+}
+.store-button small {
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.store-button:active {
+  transform: translateY(1px);
+}
+.store-buttons.dark .store-button,
+.store-buttons.light .store-button {
+  background: var(--t-ink);
+  color: #fff;
+}
+.store-buttons.dark .store-button:hover,
+.store-buttons.light .store-button:hover {
+  background: #154330;
+}
+
+/* ---------- SSS ---------- */
+.faq-section {
+  background: var(--t-concrete);
+  padding: clamp(80px, 11vw, 136px) 0;
+}
+.faq-section > .t-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 40px clamp(40px, 7vw, 110px);
+  align-items: start;
+}
+.faq-intro {
+  position: sticky;
+  top: 130px;
+}
+.faq-intro p {
+  margin-top: 22px;
+}
+.faq-list {
+  border-top: 2px solid var(--t-ink);
+}
+.faq-list details {
+  border-bottom: 1px solid var(--t-line);
+}
+.faq-list summary {
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  list-style: none;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 4px;
+  background: var(--t-ink);
+  color: #fff;
+  transition: transform 0.25s ease-out, background-color 0.25s ease-out;
+}
+.faq-list details[open] summary svg {
+  transform: rotate(45deg);
+  background: var(--t-yellow);
+  color: var(--t-ink);
+}
+.faq-list details p {
+  max-width: 62ch;
+  padding: 0 60px 26px 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--t-ink-2);
+}
+
+/* ---------- İletişim: gece paneli (mevcut form bileşeni) ---------- */
+.contact-section {
+  padding: 0 0 clamp(80px, 11vw, 136px) !important;
+  background: var(--t-concrete) !important;
+}
+.contact-section > div {
+  max-width: 1210px !important;
+}
+.contact-section > div > div {
+  background: var(--t-panel) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 0 6px 6px !important; /* sarı şeritli üst kenar düz */
+  border-top: 10px solid var(--t-yellow) !important;
+}
+.contact-section h2 {
+  font-family: var(--t-display) !important;
+  font-weight: 900 !important;
+  font-size: clamp(44px, 5vw, 76px) !important;
+  letter-spacing: -0.035em !important;
+  line-height: 0.95 !important;
+}
+.contact-section .text-ink-muted {
+  color: #b9cfc2 !important;
+}
+.contact-section .blur-\[120px\],
+.contact-section .blur-\[100px\] {
+  display: none;
+}
+.contact-section .shadow-lifted {
+  box-shadow: none !important;
+  border-radius: 6px !important;
+}
+
+/* ---------- Alt bölüm: gece ---------- */
+.t-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--t-panel);
+  color: #e8efe9;
+  font-family: var(--t-body);
+  border-top: 10px solid var(--t-green);
+}
+.t-footer-grid {
+  padding: clamp(56px, 7vw, 88px) 0 clamp(32px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.t-footer .t-brand {
+  font-size: 26px;
+}
+.t-footer .t-brand img {
+  width: 40px;
+  height: 40px;
+}
+.t-footer-brand p {
+  margin-top: 18px;
+  max-width: 300px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #b9cfc2;
+}
+.t-mail {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--t-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.t-footer-col {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.t-footer-col b {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--t-yellow);
+}
+.t-footer-col a {
+  padding: 5px 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+.t-footer-col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.t-footer-bottom {
+  padding: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 14px;
+  color: #b9cfc2;
+}
+.t-footer-bottom span {
+  font-family: var(--t-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.t-wordmark {
+  font-size: clamp(110px, 27vw, 400px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.78;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0.4;
+}
+
+/* ---------- Duyarlı ---------- */
+@media (max-width: 960px) {
+  .t-links {
+    display: none;
+  }
+  .t-menu {
+    display: inline-flex;
+  }
+  .t-features-grid,
+  .download-card,
+  .faq-section > .t-wrap {
+    grid-template-columns: 1fr;
+  }
+  .t-filter-visual {
+    order: 2;
+  }
+  .faq-intro {
+    position: static;
+  }
+  .t-footer-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .t-footer-brand {
+    grid-column: 1 / -1;
+  }
+  .trip-dash-inner {
+    grid-template-columns: 100px minmax(0, 1fr) 240px;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .trip {
+    --car-c: 50vw;
+    --bb-h: 26svh;
+    --bb-dx: calc(-0.5 * 26svh * 0.48); /* tabela istasyonun üstünde, ortada */
+    --bb-post: calc(19svh + 8px);
+    --sign-dx: 22vw;
+    --car-w: min(64vw, 300px);
+    --dash: 92px;
+    --road: 11svh;
+    --edge: 20px;
+    height: 600vh;
+  }
+  .trip-anchor {
+    top: 52vh;
+  }
+  .trip-land {
+    height: 24svh;
+  }
+  /* Dar ekranda tabela yalnız kendi durağında görünür; açılış yazısının arkasına girmez */
+  .trip-board {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .trip-board.is-active {
+    opacity: 1;
+  }
+  .trip-board figcaption {
+    display: none;
+  }
+  .trip-trees {
+    height: 8svh;
+  }
+  .trip-station {
+    height: 19svh;
+  }
+  .trip-sign {
+    height: 18svh;
+  }
+  .trip-copy,
+  .trip-steps {
+    top: calc(72px + 3svh);
+    width: auto;
+    right: var(--edge);
+  }
+  .trip-h1 {
+    font-size: clamp(36px, 10.4vw, 60px);
+  }
+  .trip-lead {
+    margin-top: 14px;
+    font-size: 16.5px;
+  }
+  .trip-actions {
+    margin-top: 18px;
+  }
+  .trip-more span {
+    display: none;
+  }
+  .trip-arrive p {
+    display: none;
+  }
+  .trip-step h3,
+  .trip-arrive h2 {
+    font-size: clamp(34px, 9.5vw, 48px);
+  }
+  .trip-step p {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .trip-dash-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 30px auto;
+    gap: 2px 16px;
+    padding-top: 8px;
+    align-items: start;
+  }
+  .trip-route {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: 30px;
+  }
+  .trip-dash-km {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .trip-dash-next {
+    grid-row: 2;
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+  .trip-route-stop {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .trip-route-stop b {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+  }
+  .trip-route-line {
+    inset: 9px 0 auto;
+  }
+  .trip-route-stop:not(:first-of-type):not(:last-of-type) {
+    font-size: 0;
+  }
+  .trip-dash-km {
+    font-size: 20px;
+  }
+  .trip-dash-next {
+    font-size: 13px;
+    column-gap: 8px;
+  }
+  .trip-dash-next strong {
+    font-size: 15px;
+  }
+  .trip-dash-next em {
+    font-size: 13px;
+  }
+  /* Uzun tanıtım satırı dar ekranda saklanır; "Örnek yolculuk" etiketi her ekranda kalır */
+  .trip-dash-next small {
+    font-size: 11px;
+    text-align: right;
+  }
+  .trip-dash-next .trip-dash-intro {
+    display: none;
+  }
+  .trip-list article {
+    grid-template-columns: 1fr;
+  }
+  .trip-list .iphone {
+    --iphone-w: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .t-canopy,
+  .t-drawer {
+    border-bottom-width: 7px;
+  }
+  .t-canopy-inner {
+    height: 62px;
+  }
+  .t-brand {
+    font-size: 24px;
+  }
+  .t-brand img {
+    width: 38px;
+    height: 38px;
+  }
+  .t-nav-actions .t-btn {
+    display: none;
+  }
+  .trip .store-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .trip .store-button {
+    min-height: 50px;
+    font-size: 16.5px;
+  }
+  .faq-list details p {
+    padding-right: 0;
+  }
+  .t-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+  .t-footer-col:last-of-type {
+    grid-column: 1 / -1;
+  }
+  .download-card .store-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .trip-car-wrap.is-moving .trip-car,
+  .trip-charge.is-on {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope } from 'next/font/google';
+import { Manrope, Overpass, Overpass_Mono } from 'next/font/google';
 import './globals.css';
+import './landing.css';
 import { APP_STORE_ID } from '@/lib/stores';
 
 const manrope = Manrope({
@@ -8,6 +9,11 @@ const manrope = Manrope({
   display: 'swap',
   variable: '--font-manrope',
 });
+
+// Otoyol tabelası dili: Overpass, Highway Gothic tabela yazısından türeyen açık kaynak aile.
+// Başlık ve gövde Overpass, LED rakamlar Overpass Mono.
+const display = Overpass({ weight: ['400', '500', '600', '700', '800', '900'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-display' });
+const cond = Overpass_Mono({ weight: ['500', '600'], subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-cond' });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://eroute.tr';
 
@@ -83,7 +89,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0D2233',
+  themeColor: '#105B3A',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -95,7 +101,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="tr" className={manrope.variable}>
+    <html lang="tr" className={`${manrope.variable} ${display.variable} ${cond.variable}`}>
       <body className="font-sans antialiased min-h-screen flex flex-col bg-paper text-ink selection:bg-brand-soft selection:text-brand-dark">
         {children}
       </body>

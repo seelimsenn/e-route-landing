@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/sections/Navbar';
-import { Hero } from '@/components/sections/Hero';
-import { ProductJourney } from '@/components/sections/ProductJourney';
+import { RoadTrip } from '@/components/sections/RoadTrip';
 import { Features } from '@/components/sections/Features';
 import { DownloadSection } from '@/components/sections/DownloadSection';
 import { FAQ } from '@/components/sections/FAQ';
@@ -40,9 +39,8 @@ export default async function HomePage() {
   return (
     <>
       <Navbar logo={content.media.logo} />
-      <main id="main-content">
-        <Hero content={content.hero} media={content.media} stores={content.stores} />
-        <ProductJourney content={content.journey} media={content.media} />
+      <main id="main-content" className="t-main">
+        <RoadTrip hero={content.hero} stores={content.stores} journey={content.journey} media={content.media} />
         <Features content={content.features} media={content.media} />
         <DownloadSection stores={content.stores} />
         <FAQ content={content.faq} />

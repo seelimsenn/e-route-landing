@@ -3,16 +3,18 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import type { SiteContent } from '@/lib/content';
 
 const links = [
   { name: 'Deneyim', href: '/#deneyim' },
   { name: 'Özellikler', href: '/#ozellikler' },
   { name: 'İndir', href: '/#indir' },
-  { name: 'Merak edilenler', href: '/#sss' },
+  { name: 'SSS', href: '/#sss' },
+  { name: 'İletişim', href: '/#iletisim' },
 ];
 
+// İstasyon kanopisi: emaye yeşil alın bandı ve altında sarı şerit.
 export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['media']['logo'] }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -27,67 +29,55 @@ export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['medi
   }, []);
 
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">
+    <header className="t-header">
+      <a className="t-skip" href="#main-content">
         İçeriğe geç
       </a>
-      <div className="nav-shell">
-        <Link
-          href="/"
-          className="brand-lockup"
-          aria-label="E-Route ana sayfa"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src={logo}
-            alt=""
-            width={40}
-            height={40}
-            priority
-          />
-          <span>
-            e-route<span className="brand-dot">.</span>
-          </span>
-        </Link>
-        <nav className="desktop-links" aria-label="Ana menü">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.name}
-            </Link>
-          ))}
-        </nav>
-        <div className="nav-actions">
-          <Link
-            href="/#iletisim"
-            className="nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            İletişime geç <ArrowUpRight size={16} aria-hidden="true" />
+      <div className="t-canopy">
+        <div className="t-wrap t-canopy-inner">
+          <Link href="/" className="t-brand" aria-label="E-Route ana sayfa" onClick={() => setOpen(false)}>
+            <Image src={logo} alt="" width={50} height={50} priority />
+            <span>e-route.</span>
           </Link>
-          <button
-            id="menu-toggle"
-            className="menu-toggle"
-            aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          <nav className="t-links" aria-label="Ana menü">
+            {links.slice(0, 4).map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+          <div className="t-nav-actions">
+            {/* Ana çağrı düğmesi üst menüde her zaman erişilebilir (AGENTS.md §4). */}
+            <Link href="/#indir" className="t-btn t-btn--yellow" onClick={() => setOpen(false)}>
+              Uygulamayı indir
+            </Link>
+            <button
+              id="menu-toggle"
+              type="button"
+              className="t-menu"
+              aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(!open)}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </div>
       {open && (
-        <nav id="mobile-menu" className="mobile-links" aria-label="Mobil menü">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.name}
+        <div className="t-drawer">
+          <nav id="mobile-menu" className="t-wrap" aria-label="Mobil menü">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                {link.name}
+              </Link>
+            ))}
+            <Link href="/indir" className="t-btn t-btn--yellow" onClick={() => setOpen(false)}>
+              Uygulamayı indir
             </Link>
-          ))}
-        </nav>
+          </nav>
+        </div>
       )}
     </header>
   );

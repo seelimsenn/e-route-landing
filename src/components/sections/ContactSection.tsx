@@ -17,7 +17,6 @@ import { contactFormSchema, ContactFormData } from '@/lib/schema';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
-import { Badge } from '@/components/ui/Badge';
 import { TurnstileWidget } from '@/components/ui/TurnstileWidget';
 import type { SiteContent } from '@/lib/content';
 
@@ -99,10 +98,6 @@ export const ContactSection: React.FC<{ content: SiteContent['contact'] }> = ({ 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
             {/* Left Info Column */}
             <div className="lg:col-span-5 space-y-6">
-              <Badge variant="brand" size="md">
-                {content.badge}
-              </Badge>
-
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
                 {content.title}
               </h2>
