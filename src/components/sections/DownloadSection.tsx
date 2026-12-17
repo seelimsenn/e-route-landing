@@ -1,19 +1,19 @@
 import { StoreButtons } from '@/components/ui/StoreButtons';
 import type { StoreLinks } from '@/lib/stores';
 
+// Kanopi sarısı alan: sayfanın tek "indir" anı.
 export function DownloadSection({ stores }: { stores: StoreLinks }) {
   return (
     <section id="indir" className="download-section" aria-labelledby="download-title">
-      <div className="lp-wrap download-card">
+      <div className="t-wrap download-card">
         <div>
-          <p className="download-kicker">Ücretsiz · Reklamsız</p>
           <h2 id="download-title">
             Enerjini bul.
             <br />
             Yoluna devam et.
           </h2>
           <p className="download-copy">
-            iPhone için App Store’da yayında.{' '}
+            Ücretsiz ve reklamsız. iPhone için App Store’da yayında.{' '}
             {stores.androidStatus === 'live'
               ? 'Android için Google Play’de.'
               : 'Android sürümü Google Play’de kapalı testte; katılmak için başvurabilirsin.'}
