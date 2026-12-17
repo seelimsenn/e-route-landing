@@ -4,7 +4,7 @@ import type { StoreLinks } from '@/lib/stores';
 export function DownloadSection({ stores }: { stores: StoreLinks }) {
   return (
     <section id="indir" className="download-section" aria-labelledby="download-title">
-      <div className="page-width download-card">
+      <div className="lp-wrap download-card">
         <div>
           <p className="download-kicker">Ücretsiz · Reklamsız</p>
           <h2 id="download-title">

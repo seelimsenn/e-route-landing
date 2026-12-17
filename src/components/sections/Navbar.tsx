@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import type { SiteContent } from '@/lib/content';
 
 const links = [
@@ -11,6 +11,7 @@ const links = [
   { name: 'Özellikler', href: '/#ozellikler' },
   { name: 'İndir', href: '/#indir' },
   { name: 'Merak edilenler', href: '/#sss' },
+  { name: 'İletişim', href: '/#iletisim' },
 ];
 
 export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['media']['logo'] }) {
@@ -27,46 +28,33 @@ export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['medi
   }, []);
 
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main-content">
+    <header className="lp-header">
+      <a className="lp-skip" href="#main-content">
         İçeriğe geç
       </a>
-      <div className="nav-shell">
-        <Link
-          href="/"
-          className="brand-lockup"
-          aria-label="E-Route ana sayfa"
-          onClick={() => setOpen(false)}
-        >
-          <Image
-            src={logo}
-            alt=""
-            width={40}
-            height={40}
-            priority
-          />
+      <div className="lp-nav">
+        <Link href="/" className="lp-brand" aria-label="E-Route ana sayfa" onClick={() => setOpen(false)}>
+          <Image src={logo} alt="" width={36} height={36} priority />
           <span>
-            e-route<span className="brand-dot">.</span>
+            e-route<i>.</i>
           </span>
         </Link>
-        <nav className="desktop-links" aria-label="Ana menü">
-          {links.map((link) => (
+        <nav className="lp-links" aria-label="Ana menü">
+          {links.slice(0, 4).map((link) => (
             <Link key={link.href} href={link.href}>
               {link.name}
             </Link>
           ))}
         </nav>
-        <div className="nav-actions">
-          <Link
-            href="/#iletisim"
-            className="nav-cta"
-            onClick={() => setOpen(false)}
-          >
-            İletişime geç <ArrowUpRight size={16} aria-hidden="true" />
+        <div className="lp-nav-actions">
+          {/* Ana çağrı düğmesi üst menüde her zaman erişilebilir (AGENTS.md §4). */}
+          <Link href="/#indir" className="lp-btn lp-btn--green" onClick={() => setOpen(false)}>
+            <Download size={16} aria-hidden="true" /> Uygulamayı indir
           </Link>
           <button
             id="menu-toggle"
-            className="menu-toggle"
+            type="button"
+            className="lp-menu"
             aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -77,16 +65,15 @@ export function Navbar({ logo = '/assets/icon.png' }: { logo?: SiteContent['medi
         </div>
       </div>
       {open && (
-        <nav id="mobile-menu" className="mobile-links" aria-label="Mobil menü">
+        <nav id="mobile-menu" className="lp-drawer" aria-label="Mobil menü">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
               {link.name}
             </Link>
           ))}
+          <Link href="/indir" className="lp-btn lp-btn--green" onClick={() => setOpen(false)}>
+            <Download size={18} aria-hidden="true" /> Uygulamayı indir
+          </Link>
         </nav>
       )}
     </header>

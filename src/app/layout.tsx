@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
 import './globals.css';
+import './landing.css';
 import { APP_STORE_ID } from '@/lib/stores';
 
 const manrope = Manrope({
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0D2233',
+  themeColor: '#D6E7DF',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,

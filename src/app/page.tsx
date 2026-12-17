@@ -40,7 +40,7 @@ export default async function HomePage() {
   return (
     <>
       <Navbar logo={content.media.logo} />
-      <main id="main-content">
+      <main id="main-content" className="lp-main">
         <Hero content={content.hero} media={content.media} stores={content.stores} />
         <ProductJourney content={content.journey} media={content.media} />
         <Features content={content.features} media={content.media} />

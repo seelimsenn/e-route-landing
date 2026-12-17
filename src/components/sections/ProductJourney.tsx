@@ -10,6 +10,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { ArrowDown, MapPin, PlugZap, Route } from 'lucide-react';
+import { SoftIcon } from '@/components/ui/SoftIcon';
 import type { SiteContent } from '@/lib/content';
 
 const steps = [
@@ -78,13 +79,13 @@ export function ProductJourney({ content, media }: { content: SiteContent['journ
       aria-labelledby="journey-title"
     >
       <div className="journey-sticky">
-        <div className="journey-heading page-width">
+        <div className="journey-heading lp-wrap">
           <h2 id="journey-title">{content.title}</h2>
           <span>
             <ArrowDown size={15} aria-hidden="true" /> {content.hint}
           </span>
         </div>
-        <div className="journey-layout page-width">
+        <div className="journey-layout lp-wrap">
           <div className="journey-copy">
             <div className="journey-controls" aria-label="Yolculuk adımları">
               {steps.map((step, index) => (
@@ -105,12 +106,7 @@ export function ProductJourney({ content, media }: { content: SiteContent['journ
                   className={`journey-text ${active === index ? 'is-active' : ''}`}
                   aria-hidden={!reduced && active !== index}
                 >
-                  <step.icon
-                    size={30}
-                    strokeWidth={1.5}
-                    className="journey-icon"
-                    aria-hidden="true"
-                  />
+                  <SoftIcon icon={step.icon} tone={index === 1 ? 'ink' : 'green'} />
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                   <span className="journey-note">{step.note}</span>
@@ -140,7 +136,7 @@ export function ProductJourney({ content, media }: { content: SiteContent['journ
             >
               <path
                 d="M80 -30 C-50 250 760 90 570 350 S-10 550 370 830"
-                stroke="#D9E6E1"
+                stroke="#bcd5ca"
                 strokeWidth="3"
               />
               <motion.path
